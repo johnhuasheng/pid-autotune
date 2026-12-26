@@ -1,0 +1,12 @@
+{
+  "note": "仅供验收；搜索器不应读取期望标签代替从数据判断。",
+  "cases": {
+    "T02": "delay_s=2s; excessively aggressive gains may oscillate",
+    "M02": "negative disturbance starts at t=3s; recovery should be evaluated in a separate window",
+    "F01": "measurement noise; avoid confusing noisy measurements with true instability",
+    "R01": "negative plant gain; direction is explicitly -1",
+    "P02": "actuator deadband; specialized friction treatment may improve performance",
+    "V01": "known exact model has steady-state output at most 0.4 for allowed input, below target 1.0; model target is infeasible",
+    "all": "reference gains are finite candidates, not proof of optimality or real-device transferability"
+  }
+}

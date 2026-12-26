@@ -1,0 +1,202 @@
+{
+ "kind": "device_identify",
+ "source": "serial_device",
+ "project_id": "jiangxie-kit",
+ "template_id": "JX06",
+ "case_name": "江协·定速-积分限幅（COM7 当前程序）",
+ "status": "completed",
+ "result": {
+  "status": "completed",
+  "stop_reason": null,
+  "frames_rejected": 0,
+  "source": "serial_device",
+  "u0": 0.0,
+  "u1": 30.0,
+  "t_step": 1.0,
+  "samples": 101,
+  "model": {
+   "model": "fopdt",
+   "params": {
+    "K": 1.7036690867335664,
+    "tau": 0.06204810807775278,
+    "theta": 0.0
+   },
+   "fit_train_percent": 97.0542128299232,
+   "fit_validation_percent": 98.07790495298129
+  },
+  "candidates": [
+   {
+    "model": "fopdt",
+    "params": {
+     "K": 1.7036690867335664,
+     "tau": 0.06204810807775278,
+     "theta": 0.0
+    },
+    "fit_train_percent": 97.0542128299232,
+    "fit_validation_percent": 98.07790495298129
+   },
+   {
+    "model": "ipdt",
+    "params": {
+     "Kv": 1.4666107745740709,
+     "theta": 0.0
+    },
+    "fit_train_percent": 16.46973517012085,
+    "fit_validation_percent": -143.342338129516
+   }
+  ],
+  "rules": [
+   {
+    "rule": "IMC 保守（λ=max(τ,3θ)，首次上实物推荐）",
+    "structure": "PI",
+    "gains": [
+     0.44388935421261955,
+     7.153954696835876,
+     0.0
+    ],
+    "note": "闭环大约与开环一样快，余量大",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "SIMC 稳健(τc=max(τ/2,2θ))",
+    "structure": "PI",
+    "gains": [
+     0.6070046951500144,
+     9.78280746915561,
+     0.0
+    ],
+    "note": "比 IMC 保守略快",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "Ziegler-Nichols 阶跃响应",
+    "structure": "PID",
+    "gains": [
+     2.185216902540052,
+     54.630422563501256,
+     0.0
+    ],
+    "note": "响应快、超调较大；θ 很小时增益极大，慎用于实物",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "Ziegler-Nichols 阶跃响应",
+    "structure": "PI",
+    "gains": [
+     1.6389126769050393,
+     24.583690153575564,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "Cohen-Coon",
+    "structure": "PID",
+    "gains": [
+     2.5747608926373924,
+     59.101938950094244,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "CHR 0%超调（设定值）",
+    "structure": "PID",
+    "gains": [
+     1.092608451270026,
+     17.6090534444801,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "CHR 0%超调（设定值）",
+    "structure": "PI",
+    "gains": [
+     0.6373549299075152,
+     8.55995653551116,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "AMIGO",
+    "structure": "PI",
+    "gains": [
+     0.3897130585715484,
+     7.288712362348325,
+     0.0
+    ],
+    "note": "鲁棒性好（Ms≈1.4）",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "AMIGO",
+    "structure": "PID",
+    "gains": [
+     0.936850028082387,
+     21.296514922591797,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "SIMC(τc=θ)",
+    "structure": "PI",
+    "gains": [
+     0.9105070427250218,
+     14.674211203733417,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "SIMC 稳健(τc=2θ)",
+    "structure": "PI",
+    "gains": [
+     0.6070046951500144,
+     9.78280746915561,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "IMC/λ 整定(λ=max(0.5τ,1.5θ))",
+    "structure": "PI",
+    "gains": [
+     0.7137865149102313,
+     11.503759534711065,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   },
+   {
+    "rule": "P 控制（1/4 衰减近似）",
+    "structure": "P",
+    "gains": [
+     1.8210140854500436,
+     0.0,
+     0.0
+    ],
+    "note": "",
+    "applied_mode": "PI"
+   }
+  ],
+  "direction_hint": 1
+ },
+ "id": "E20261023-233645-d145",
+ "created": "2026-10-23 23:36:45",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "has_trace": true,
+ "samples": 101
+}

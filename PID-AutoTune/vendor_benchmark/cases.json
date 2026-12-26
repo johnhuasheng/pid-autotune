@@ -1,0 +1,416 @@
+{
+  "version": "1.0",
+  "data_origin": "synthetic",
+  "cases": [
+    {
+      "id": "T01",
+      "name": "慢一阶温度型响应",
+      "dt": 0.05,
+      "duration_s": 80.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        0,
+        3
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        3,
+        0.4,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 12.0
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "T02",
+      "name": "带输入滞后的温度型响应",
+      "dt": 0.05,
+      "duration_s": 120.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        0,
+        3
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        1.5,
+        0.1,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 10.0,
+        "delay_s": 2.0
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "M01",
+      "name": "快速电机速度型响应",
+      "dt": 0.005,
+      "duration_s": 6.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        2,
+        5,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 0.4
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "M02",
+      "name": "带负载扰动的电机速度型响应",
+      "dt": 0.005,
+      "duration_s": 8.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        2,
+        5,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 0.4
+      },
+      "units": "normalized synthetic units",
+      "real_data": false,
+      "disturbance": {
+        "at_s": 3.0,
+        "value": -0.3
+      }
+    },
+    {
+      "id": "P01",
+      "name": "带阻尼的位置型响应",
+      "dt": 0.005,
+      "duration_s": 12.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        8,
+        0,
+        4
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "position",
+        "gain": 1.0,
+        "mass": 1.0,
+        "damping": 1.0
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "P02",
+      "name": "存在执行器死区的位置型响应",
+      "dt": 0.005,
+      "duration_s": 15.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        8,
+        0.3,
+        4
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "position",
+        "gain": 1.0,
+        "mass": 1.0,
+        "damping": 1.0,
+        "deadband": 0.12
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "L01",
+      "name": "带平方根出流的简化水箱",
+      "dt": 0.01,
+      "duration_s": 35.0,
+      "step_time": 1.0,
+      "initial_y": 0.2,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        0,
+        2
+      ],
+      "state_limits": [
+        0,
+        3
+      ],
+      "baseline_gains": [
+        1,
+        0.3,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "tank",
+        "gain": 1.0,
+        "area": 1.0,
+        "outlet": 0.3
+      },
+      "units": "normalized synthetic units",
+      "real_data": false,
+      "bias": 0.13416407864998736
+    },
+    {
+      "id": "F01",
+      "name": "含测量噪声的流量型响应",
+      "dt": 0.01,
+      "duration_s": 15.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        0,
+        3
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        1.5,
+        2,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 0.8
+      },
+      "units": "normalized synthetic units",
+      "real_data": false,
+      "measurement_noise_std": 0.02
+    },
+    {
+      "id": "R01",
+      "name": "反向作用对象",
+      "dt": 0.01,
+      "duration_s": 15.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": -1,
+      "output_limits": [
+        -3,
+        0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        2,
+        1,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": -1.0,
+        "tau": 1.0
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "S01",
+      "name": "低阻尼二阶对象",
+      "dt": 0.005,
+      "duration_s": 20.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        1,
+        0.5,
+        0.8
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "second_order",
+        "gain": 1.0,
+        "wn": 2.0,
+        "zeta": 0.15
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    },
+    {
+      "id": "N01",
+      "name": "延迟与噪声的跟踪型简化响应",
+      "dt": 0.005,
+      "duration_s": 12.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        -3.0,
+        3.0
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        1,
+        1,
+        0.05
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 0.3,
+        "delay_s": 0.08
+      },
+      "units": "normalized synthetic units",
+      "real_data": false,
+      "measurement_noise_std": 0.005
+    },
+    {
+      "id": "V01",
+      "name": "执行器上限下不可达目标",
+      "dt": 0.01,
+      "duration_s": 12.0,
+      "step_time": 1.0,
+      "initial_y": 0.0,
+      "target": 1.0,
+      "direction": 1,
+      "output_limits": [
+        0,
+        0.4
+      ],
+      "state_limits": [
+        -5.0,
+        5.0
+      ],
+      "baseline_gains": [
+        2,
+        1,
+        0
+      ],
+      "minimum_hold_s": 0.5,
+      "settling_band_fraction": 0.02,
+      "derivative_filter_tau_s": 0.02,
+      "plant": {
+        "kind": "first_order",
+        "gain": 1.0,
+        "tau": 1.0
+      },
+      "units": "normalized synthetic units",
+      "real_data": false
+    }
+  ]
+}

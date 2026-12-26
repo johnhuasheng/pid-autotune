@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-20",
+  "origin": "actual execution in this task",
+  "automatic_tuning_performed": false,
+  "real_hardware_tested": false,
+  "runs": [
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_benchmarks.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_baseline_candidates_remain_finite (test_benchmarks.BenchmarkChecks.test_baseline_candidates_remain_finite) ... ok\ntest_conditional_integration_does_not_wind_up (test_benchmarks.BenchmarkChecks.test_conditional_integration_does_not_wind_up) ... ok\ntest_derivative_has_no_setpoint_kick (test_benchmarks.BenchmarkChecks.test_derivative_has_no_setpoint_kick) ... ok\ntest_first_order_against_analytic_solution (test_benchmarks.BenchmarkChecks.test_first_order_against_analytic_solution) ... ok\ntest_noise_seed_reproduces_trace (test_benchmarks.BenchmarkChecks.test_noise_seed_reproduces_trace) ... ok\ntest_reverse_acting_plant_reaches_reference (test_benchmarks.BenchmarkChecks.test_reverse_acting_plant_reaches_reference) ... ok\ntest_saturated_output_never_exceeds_limits (test_benchmarks.BenchmarkChecks.test_saturated_output_never_exceeds_limits) ... ok\ntest_state_limit_aborts_experiment (test_benchmarks.BenchmarkChecks.test_state_limit_aborts_experiment) ... ok\ntest_zero_controller_is_not_reported_as_settled (test_benchmarks.BenchmarkChecks.test_zero_controller_is_not_reported_as_settled) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.263s\n\nOK\n"
+    },
+    {
+      "arguments": [
+        "benchmark_runner.py",
+        "--case",
+        "all",
+        "--seed",
+        "0",
+        "--output",
+        "C:\\Users\\HJK\\Documents\\Codex\\2026-10-20\\ban\\outputs\\Claude_PID自动调参开发资料包\\06_示例数据\\baseline_seed0"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"cases\": 12,\n  \"completed\": 12,\n  \"aborted\": 0,\n  \"output\": \"C:\\\\Users\\\\HJK\\\\Documents\\\\Codex\\\\2026-10-20\\\\ban\\\\outputs\\\\Claude_PID自动调参开发资料包\\\\06_示例数据\\\\baseline_seed0\",\n  \"automatic_tuning_performed\": false\n}\n",
+      "stderr": ""
+    }
+  ]
+}

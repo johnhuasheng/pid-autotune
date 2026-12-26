@@ -1,0 +1,354 @@
+{
+  "data_origin": "synthetic simplified models; no real equipment measured",
+  "purpose": "reference candidates and evaluation harness; not an automatic PID tuner",
+  "results": [
+    {
+      "case_id": "T01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        3,
+        0.4,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 3.817522006709828,
+        "normalized_mean_abs_error": 0.048323063376073776,
+        "rmse": 0.15238471430318243,
+        "overshoot_fraction": 0.04519945979834117,
+        "tail_mean_error": 5.484502799319102e-06,
+        "tail_mean_abs_error": 5.484502799319102e-06,
+        "settling_time_s": 25.2,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 79.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 2.023703662580369,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "T02",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        1.5,
+        0.1,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 9.987222071941394,
+        "normalized_mean_abs_error": 0.08392623589866717,
+        "rmse": 0.2063072964413871,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 0.0009100137711592438,
+        "tail_mean_abs_error": 0.0009100137711592438,
+        "settling_time_s": 52.85,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 119.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 1.0004945632135929,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "M01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        2,
+        5,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.19999997974671066,
+        "normalized_mean_abs_error": 0.03999999594934213,
+        "rmse": 0.14202118942585687,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 9.877997057983201e-08,
+        "tail_mean_abs_error": 9.877997057983201e-08,
+        "settling_time_s": 0.78,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 5.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 1.0250000176400476,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "M02",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        2,
+        5,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.2599994947613786,
+        "normalized_mean_abs_error": 0.03714278496591123,
+        "rmse": 0.12180448750384218,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 3.3446608111617085e-06,
+        "tail_mean_abs_error": 3.3446608111617085e-06,
+        "settling_time_s": 3.0549999999999997,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 7.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 1.3249296127036962,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "P01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        8,
+        0,
+        4
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.7540048821609499,
+        "normalized_mean_abs_error": 0.06854589837826817,
+        "rmse": 0.21749124037972173,
+        "overshoot_fraction": 0.0003097119738473264,
+        "tail_mean_error": -1.1003188259518414e-12,
+        "tail_mean_abs_error": 1.1003188259518414e-12,
+        "settling_time_s": 1.8399999999999999,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 11.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.03409090909090909,
+        "output_total_variation": 4.115618063337585,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "P02",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        8,
+        0.3,
+        4
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 1.0376377559784724,
+        "normalized_mean_abs_error": 0.07411698256989088,
+        "rmse": 0.19560082709659538,
+        "overshoot_fraction": 0.02930364520677209,
+        "tail_mean_error": -0.019655546301125877,
+        "tail_mean_abs_error": 0.019655546301125877,
+        "settling_time_s": 12.845,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 14.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0275,
+        "output_total_variation": 4.109632235672143,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "L01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        1,
+        0.3,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.8468620879384442,
+        "normalized_mean_abs_error": 0.031134635585972213,
+        "rmse": 0.09563250242268787,
+        "overshoot_fraction": 0.03589239272666245,
+        "tail_mean_error": -1.1382384353275654e-06,
+        "tail_mean_abs_error": 1.1382384353275654e-06,
+        "settling_time_s": 7.58,
+        "settling_band_abs": 0.016,
+        "observed_window_s": 34.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 0.641880968402357,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "F01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        1.5,
+        2,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.5107445073564791,
+        "normalized_mean_abs_error": 0.0364817505254628,
+        "rmse": 0.13530689326344073,
+        "overshoot_fraction": 0.004603558447481504,
+        "tail_mean_error": -0.0019147077825082293,
+        "tail_mean_abs_error": 0.001974581093531545,
+        "settling_time_s": 1.8199999999999998,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 14.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 47.455405665683124,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "R01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        2,
+        1,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.996528464672698,
+        "normalized_mean_abs_error": 0.07118060461947842,
+        "rmse": 0.15469328580641997,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 0.0017493345091272397,
+        "tail_mean_abs_error": 0.0017493345091272397,
+        "settling_time_s": 6.88,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 14.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 1.1607195828987424,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "S01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        1,
+        0.5,
+        0.8
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 1.9924836868373899,
+        "normalized_mean_abs_error": 0.10486756246512578,
+        "rmse": 0.2033863529835156,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 0.002856671185120724,
+        "tail_mean_abs_error": 0.002856671185120724,
+        "settling_time_s": 11.205,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 19.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 1.3731890642129478,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "N01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        1,
+        1,
+        0.05
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 0.99891843139517,
+        "normalized_mean_abs_error": 0.09081076649047,
+        "rmse": 0.18379298748493406,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 0.0014142464760784836,
+        "tail_mean_abs_error": 0.0014142464760784836,
+        "settling_time_s": 5.655,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 11.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 0.0,
+        "output_total_variation": 40.72461717117297,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    },
+    {
+      "case_id": "V01",
+      "status": "completed",
+      "stop_reason": null,
+      "gains": [
+        2,
+        1,
+        0
+      ],
+      "seed": 0,
+      "metrics": {
+        "valid": true,
+        "iae": 7.001996619221992,
+        "normalized_mean_abs_error": 0.6365451472019993,
+        "rmse": 0.6412486831246065,
+        "overshoot_fraction": 0.0,
+        "tail_mean_error": 0.6000122329545973,
+        "tail_mean_abs_error": 0.6000122329545973,
+        "settling_time_s": null,
+        "settling_band_abs": 0.02,
+        "observed_window_s": 11.0,
+        "settling_is_finite_observation_only": true,
+        "saturation_fraction": 1.0,
+        "output_total_variation": 0.0,
+        "evaluation_signal": "plant_y_true (simulation-only ground truth)"
+      },
+      "reference_only": true,
+      "is_autotuning_result": false
+    }
+  ]
+}

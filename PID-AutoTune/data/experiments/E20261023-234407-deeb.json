@@ -1,0 +1,739 @@
+{
+ "kind": "autotune",
+ "source": "serial_device",
+ "project_id": "jiangxie-kit",
+ "template_id": "JX-FW",
+ "case_name": "江协套件·PTP-1 固件实物定速",
+ "case": {
+  "direction": 1,
+  "minimum_hold_s": 0.5,
+  "settling_band_fraction": 0.02,
+  "derivative_filter_tau_s": 0.0,
+  "state_limits": [
+   -200,
+   200
+  ],
+  "real_data": false,
+  "category": "teaching",
+  "status": "仅仿真模板（已实现，未经实物验证）",
+  "id": "JX-FW",
+  "name": "江协套件·PTP-1 固件实物定速",
+  "domain": "自学·江协 PID 套件",
+  "scenario_ids": [
+   "SC014"
+  ],
+  "dt": 0.04,
+  "duration_s": 4.0,
+  "step_time": 0.5,
+  "initial_y": 0.0,
+  "target": 50.0,
+  "output_limits": [
+   -100,
+   100
+  ],
+  "baseline_gains": [
+   0.43,
+   5.5,
+   0.0
+  ],
+  "plant": {
+   "kind": "first_order",
+   "gain": 2.1,
+   "tau": 0.062,
+   "deadband": 5.5
+  },
+  "sensor": {
+   "quantization": 1.0
+  },
+  "controller": {
+   "anti_windup": "conditional",
+   "derivative_on": "measurement",
+   "mode": "PI"
+  },
+  "kit": {
+   "name": "江协 PID 套件",
+   "T": 0.04,
+   "knob_full_scale": 2.0,
+   "project_root": "自学pid/我的工程",
+   "lesson": "02",
+   "project": "2-PID基础-位置式与增量式/02-位置式PID定速控制"
+  },
+  "units": {
+   "y": "编码器计数/40ms",
+   "u": "PWM %",
+   "t": "s"
+  },
+  "description": "复现你的课程 02（2-PID基础-位置式与增量式/02-位置式PID定速控制）。Out=Kp·e+Ki·ΣE+Kd·Δe，输出限幅 ±100。对象参数：增益 2.1 计数/(40ms·%)、死区 5.5% 由 12V 供电下 COM7 只读数据与 OLED 读数的 5 个稳态点拟合（与课程 11 的输出偏移 6 吻合；仅用 ST-Link 3.3V 供电时转速会低很多）；时间常数 0.062s 由 2026-10-23 实物开环阶跃（0→30% PWM，稳态 51.2 计数/40ms，验证拟合度 98%）测得，换负载/电源后请重新辨识。增益按本软件并联连续形式填写，原工程写法见工作台“原工程写法”一行与代码导出。"
+ },
+ "job_id": "J20261023-234311-cf65",
+ "status": "completed",
+ "conclusion": "BUDGET_EXHAUSTED",
+ "request": {
+  "mode": "PI",
+  "initial": [
+   0.4439,
+   7.154,
+   0.0
+  ],
+  "budget": 14,
+  "bounds": {
+   "kp": [
+    0.111,
+    0.9
+   ],
+   "ki": [
+    1.79,
+    20.0
+   ]
+  },
+  "objective": "balanced",
+  "safety": {
+   "y_min": -150,
+   "y_max": 150
+  },
+  "project_id": "jiangxie-kit",
+  "time_limit_s": 600
+ },
+ "result": {
+  "algorithm": "hybrid-search-1.0",
+  "search_seed": 0,
+  "objective": "balanced",
+  "weights": {
+   "iae": 1.0,
+   "overshoot": 0.5,
+   "settling": 0.3,
+   "tv": 0.01,
+   "tail": 2.0,
+   "noise": 0.05
+  },
+  "constraints": {},
+  "targets": {},
+  "mode": "PI",
+  "locks": {},
+  "active_parameters": [
+   "kp",
+   "ki"
+  ],
+  "bounds": {
+   "kp": [
+    0.111,
+    0.9
+   ],
+   "ki": [
+    1.79,
+    20.0
+   ],
+   "kd": [
+    0.00016,
+    1600.0
+   ]
+  },
+  "robust_level": "nominal",
+  "scenarios": [
+   "标称"
+  ],
+  "info_mode": "blackbox",
+  "model_info_used": [
+   "设备在环（serial_device，ptp1）：仅使用闭环阶跃实验，未做开环/继电实验"
+  ],
+  "identification": [],
+  "rule_seeds": [],
+  "budget": 14,
+  "evaluations": 14,
+  "simulations": 14,
+  "elapsed_s": 56.67,
+  "stop_reason": "budget_exhausted",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "conclusion_text": "评估次数用尽；保留了历史最佳可行解，不代表已达最优。",
+  "model_infeasible_evidence": null,
+  "best": {
+   "index": 13,
+   "stage": "refine0",
+   "gains": [
+    0.14607550524079496,
+    9.4796296088851,
+    0.0
+   ],
+   "J": 0.06261606846114359,
+   "score": 0.06261606846114359,
+   "feasible": true,
+   "violations": {},
+   "target_gaps": {},
+   "targets_met": true,
+   "scenarios": [
+    {
+     "name": "标称",
+     "J": 0.06261606846114359,
+     "status": "completed"
+    }
+   ],
+   "elapsed_s": 52.63,
+   "metrics": {
+    "iae": 4.480000000000004,
+    "normalized_mean_abs_error": 0.02574712643678161,
+    "overshoot_fraction": 0.02,
+    "settling_time_s": 0.12,
+    "tail_mean_abs_error": 0.375,
+    "saturation_fraction": 0.0,
+    "output_total_variation": 30.117100000000026,
+    "disturbance_recovery_time_s": null
+   },
+   "task": null,
+   "margins": null
+  },
+  "best_infeasible_candidate": null,
+  "baseline": {
+   "index": 1,
+   "stage": "initial",
+   "gains": [
+    0.4439,
+    7.154,
+    0.0
+   ],
+   "J": 0.09717922362643674,
+   "score": 0.09717922362643674,
+   "feasible": true,
+   "violations": {},
+   "target_gaps": {},
+   "targets_met": true,
+   "scenarios": [
+    {
+     "name": "标称",
+     "J": 0.09717922362643674,
+     "status": "completed"
+    }
+   ],
+   "elapsed_s": 4.033,
+   "metrics": {
+    "iae": 5.320000000000005,
+    "normalized_mean_abs_error": 0.03057471264367816,
+    "overshoot_fraction": 0.02,
+    "settling_time_s": 0.43999999999999995,
+    "tail_mean_abs_error": 0.375,
+    "saturation_fraction": 0.0,
+    "output_total_variation": 72.35978000000003,
+    "disturbance_recovery_time_s": null
+   },
+   "task": null,
+   "margins": null
+  },
+  "improvement": {
+   "baseline_gains": [
+    0.4439,
+    7.154,
+    0.0
+   ],
+   "baseline_normalized_iae": 0.03057471264367816,
+   "best_normalized_iae": 0.02574712643678161,
+   "relative_improvement": 0.15789473684210523,
+   "baseline_feasible": true,
+   "baseline_score": 0.09717922362643674,
+   "best_score": 0.06261606846114359,
+   "objective_improvement": 0.35566403882949477
+  },
+  "unmet_targets": [],
+  "validation": null,
+  "margins": null,
+  "history": [
+   {
+    "index": 1,
+    "stage": "initial",
+    "gains": [
+     0.4439,
+     7.154,
+     0.0
+    ],
+    "J": 0.09717922362643674,
+    "score": 0.09717922362643674,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.09717922362643674,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 4.033,
+    "metrics": {
+     "iae": 5.320000000000005,
+     "normalized_mean_abs_error": 0.03057471264367816,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.43999999999999995,
+     "tail_mean_abs_error": 0.375,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 72.35978000000003,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 2,
+    "stage": "explore",
+    "gains": [
+     0.6432386683485082,
+     18.73442186302419,
+     0.0
+    ],
+    "J": 0.6283041115749228,
+    "score": 0.6283041115749228,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.6283041115749228,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 8.072,
+    "metrics": {
+     "iae": 12.00000000000001,
+     "normalized_mean_abs_error": 0.06896551724137931,
+     "overshoot_fraction": 0.36,
+     "settling_time_s": null,
+     "tail_mean_abs_error": 1.375,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 485.16379,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 3,
+    "stage": "explore",
+    "gains": [
+     0.20998563052667898,
+     3.559533991414667,
+     0.0
+    ],
+    "J": 0.14958758412910314,
+    "score": 0.14958758412910314,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.14958758412910314,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 12.136,
+    "metrics": {
+     "iae": 10.88000000000001,
+     "normalized_mean_abs_error": 0.06252873563218392,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.6399999999999999,
+     "tail_mean_abs_error": 0.5,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 37.203729999999936,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 4,
+    "stage": "explore",
+    "gains": [
+     0.11942009081360824,
+     6.335652789901702,
+     0.0
+    ],
+    "J": 0.09179005801135168,
+    "score": 0.09179005801135168,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.09179005801135168,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 16.192,
+    "metrics": {
+     "iae": 6.840000000000006,
+     "normalized_mean_abs_error": 0.039310344827586205,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.24,
+     "tail_mean_abs_error": 0.5,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 35.50261000000006,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 5,
+    "stage": "explore",
+    "gains": [
+     0.4802096655868846,
+     3.2475707348708527,
+     0.0
+    ],
+    "J": 0.19334792070819826,
+    "score": 0.19334792070819826,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.19334792070819826,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 20.231,
+    "metrics": {
+     "iae": 11.04000000000001,
+     "normalized_mean_abs_error": 0.06344827586206897,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 1.1199999999999999,
+     "tail_mean_abs_error": 0.5,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 65.75788999999996,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 6,
+    "stage": "explore",
+    "gains": [
+     0.23507674936729078,
+     8.650095987363791,
+     0.0
+    ],
+    "J": 0.3675020281798778,
+    "score": 0.3675020281798778,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.3675020281798778,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 24.271,
+    "metrics": {
+     "iae": 5.280000000000005,
+     "normalized_mean_abs_error": 0.030344827586206893,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": null,
+     "tail_mean_abs_error": 0.625,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 42.55632,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 7,
+    "stage": "explore",
+    "gains": [
+     0.859955584800468,
+     5.863958718997145,
+     0.0
+    ],
+    "J": 0.43798777799752536,
+    "score": 0.43798777799752536,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.43798777799752536,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 28.335,
+    "metrics": {
+     "iae": 7.760000000000007,
+     "normalized_mean_abs_error": 0.04459770114942529,
+     "overshoot_fraction": 0.08,
+     "settling_time_s": null,
+     "tail_mean_abs_error": 1.0,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 265.651648,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 8,
+    "stage": "explore",
+    "gains": [
+     0.14246686061600428,
+     3.0171889907937777,
+     0.0
+    ],
+    "J": 0.16341129308171487,
+    "score": 0.16341129308171487,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.16341129308171487,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 32.391,
+    "metrics": {
+     "iae": 11.28000000000001,
+     "normalized_mean_abs_error": 0.06482758620689655,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.72,
+     "tail_mean_abs_error": 0.625,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 29.938659999999967,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 9,
+    "stage": "explore",
+    "gains": [
+     0.362221630557256,
+     17.780282648064123,
+     0.0
+    ],
+    "J": 0.5699897599566932,
+    "score": 0.5699897599566932,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.5699897599566932,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 36.431,
+    "metrics": {
+     "iae": 6.440000000000006,
+     "normalized_mean_abs_error": 0.03701149425287356,
+     "overshoot_fraction": 0.4,
+     "settling_time_s": null,
+     "tail_mean_abs_error": 0.625,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 158.65975999999995,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 10,
+    "stage": "refine0",
+    "gains": [
+     0.26734828167417557,
+     6.335652789901702,
+     0.0
+    ],
+    "J": 0.10784284485130119,
+    "score": 0.10784284485130119,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.10784284485130119,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 40.471,
+    "metrics": {
+     "iae": 6.400000000000006,
+     "normalized_mean_abs_error": 0.0367816091954023,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.3999999999999999,
+     "tail_mean_abs_error": 0.625,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 30.901169999999993,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 11,
+    "stage": "refine0",
+    "gains": [
+     0.11942009081360824,
+     14.183759827382415,
+     0.0
+    ],
+    "J": 0.18657749398836315,
+    "score": 0.18657749398836315,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.18657749398836315,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 44.534,
+    "metrics": {
+     "iae": 5.1200000000000045,
+     "normalized_mean_abs_error": 0.029425287356321838,
+     "overshoot_fraction": 0.22,
+     "settling_time_s": 0.3999999999999999,
+     "tail_mean_abs_error": 0.25,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 53.09041000000002,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 12,
+    "stage": "refine0",
+    "gains": [
+     0.2673482816741755,
+     2.8300321468145637,
+     0.0
+    ],
+    "J": 0.1837824913168184,
+    "score": 0.1837824913168184,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.1837824913168184,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 48.59,
+    "metrics": {
+     "iae": 11.800000000000011,
+     "normalized_mean_abs_error": 0.067816091954023,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.9199999999999999,
+     "tail_mean_abs_error": 0.625,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 32.452720000000014,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 13,
+    "stage": "refine0",
+    "gains": [
+     0.14607550524079496,
+     9.4796296088851,
+     0.0
+    ],
+    "J": 0.06261606846114359,
+    "score": 0.06261606846114359,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.06261606846114359,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 52.63,
+    "metrics": {
+     "iae": 4.480000000000004,
+     "normalized_mean_abs_error": 0.02574712643678161,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.12,
+     "tail_mean_abs_error": 0.375,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 30.117100000000026,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   },
+   {
+    "index": 14,
+    "stage": "refine0",
+    "gains": [
+     0.11100000000000002,
+     9.479629608885102,
+     0.0
+    ],
+    "J": 0.07824485940229883,
+    "score": 0.07824485940229883,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 0.07824485940229883,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 56.67,
+    "metrics": {
+     "iae": 4.840000000000004,
+     "normalized_mean_abs_error": 0.027816091954022987,
+     "overshoot_fraction": 0.04,
+     "settling_time_s": 0.15999999999999992,
+     "tail_mean_abs_error": 0.375,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 32.435779999999966,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   }
+  ],
+  "loop": "outer",
+  "case_id": "JX-FW",
+  "normalization_note": "IAE 按 |阶跃幅值|×窗口时长归一化；调节时间按窗口时长归一化；输出全变差按输出量程归一化；评价信号为仿真真值"
+ },
+ "id": "E20261023-234407-deeb",
+ "created": "2026-10-23 23:44:07",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "config_id": "8cdd8828c31e"
+}

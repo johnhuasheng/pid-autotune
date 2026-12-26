@@ -1,0 +1,49 @@
+/**
+ * PID-AutoTune MSPM0G3507 configuration (UART0 115200 to XDS110 backchannel, TIMG0 10 ms tick, PWM, ADC0)
+ */
+//@cliArgs --device "MSPM0G350X" --package "LQFP-64(PM)" --part "Default"
+//@v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)"
+// @cliArgs --board /ti/boards/LP_MSPM0G3507 --rtos nortos
+
+const Board  = scripting.addModule("/ti/driverlib/Board", {}, false);
+const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
+const UART   = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1  = UART.addInstance();
+const TIMER  = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1 = TIMER.addInstance();
+const PWM    = scripting.addModule("/ti/driverlib/PWM", {}, false);
+const PWM1   = PWM.addInstance();
+const ADC12  = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC121 = ADC12.addInstance();
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+
+UART1.$name                    = "UART_0";
+UART1.peripheral.$assign       = "UART0";
+UART1.peripheral.rxPin.$assign = "PA11";
+UART1.peripheral.txPin.$assign = "PA10";
+UART1.uartClkSrc               = "BUSCLK";
+UART1.targetBaudRate           = 115200;
+UART1.enabledInterrupts        = ["RX"];
+
+TIMER1.$name              = "TIMER_0";
+TIMER1.peripheral.$assign = "TIMG0";
+TIMER1.timerClkSrc        = "BUSCLK";
+TIMER1.timerClkPrescale   = 32;
+TIMER1.timerMode          = "PERIODIC";
+TIMER1.timerPeriod        = "10 ms";
+TIMER1.interrupts         = ["ZERO"];
+
+PWM1.$name                      = "PWM_0";
+PWM1.peripheral.$assign         = "TIMG6";
+PWM1.ccIndex                    = [0];
+PWM1.timerCount                 = 1000;
+PWM1.PWM_CHANNEL_0.$name        = "ti_driverlib_pwm_PWMTimerCC0";
+PWM1.PWM_CHANNEL_0.dutyCycle    = 0;
+
+ADC121.$name                = "ADC12_0";
+ADC121.peripheral.$assign   = "ADC0";
+ADC121.adcMem0chansel       = "DL_ADC12_INPUT_CHAN_2";
+ADC121.sampleTime0          = "125 us";
+ADC121.powerDownMode        = "DL_ADC12_POWER_DOWN_MODE_MANUAL";

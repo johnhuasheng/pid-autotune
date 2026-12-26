@@ -1,0 +1,384 @@
+{
+ "kind": "autopilot",
+ "source": "virtual_device",
+ "project_id": "test",
+ "template_id": "AUTO",
+ "case_name": "全自动整定（设备辨识生成）",
+ "case": {
+  "id": "AUTO",
+  "name": "全自动整定（由设备辨识生成）",
+  "domain": "全自动",
+  "category": "engineering",
+  "dt": 0.04,
+  "duration_s": 2.9,
+  "step_time": 0.5,
+  "initial_y": 0.0,
+  "target": 41.160000000000004,
+  "output_limits": [
+   -100.0,
+   100.0
+  ],
+  "state_limits": [
+   -450.0,
+   450.0
+  ],
+  "direction": 1,
+  "minimum_hold_s": 0.48,
+  "settling_band_fraction": 0.02,
+  "settling_band_abs": 0.8232,
+  "derivative_filter_tau_s": 0.08,
+  "plant": {
+   "kind": "first_order",
+   "gain": 1.715000109987609,
+   "tau": 0.0842846880983098,
+   "delay_s": 0.0,
+   "offset": 0.0
+  },
+  "sensor": {
+   "quantization": 0.0
+  },
+  "measurement_noise_std": 0.0,
+  "controller": {
+   "mode": "PI",
+   "anti_windup": "conditional",
+   "derivative_on": "measurement"
+  },
+  "baseline_gains": [
+   0.4712636962552695,
+   5.591332267915457,
+   0.0
+  ],
+  "real_data": true,
+  "status": "由设备自动辨识生成",
+  "description": "全自动整定根据开环辨识生成的实验配置；对象模型只用于定初值和预检参数范围，评价全部来自设备实测。"
+ },
+ "gains": [
+  0.3183704382841418,
+  8.53907059821548,
+  0.0
+ ],
+ "status": "completed",
+ "conclusion": "AUTOPILOT_DONE",
+ "request": {
+  "output_limits": [
+   -100,
+   100
+  ],
+  "y_min": -150,
+  "y_max": 150,
+  "project_id": "test"
+ },
+ "result": {
+  "ok": true,
+  "elapsed_s": 4.5,
+  "final_gains": [
+   0.3183704382841418,
+   8.53907059821548,
+   0.0
+  ],
+  "final_from": "整定最佳",
+  "forms": {
+   "parallel": {
+    "Kp": 0.3183704382841418,
+    "Ki": 8.53907059821548,
+    "Kd": 0.0,
+    "说明": "u = Kp*e + Ki*∫e dt + Kd*de/dt（本软件规范形式，direction 另计）"
+   },
+   "direction": 1,
+   "ideal_standard": {
+    "Kc": 0.3183704382841418,
+    "Ti_s": 0.037283968392377013,
+    "Td_s": 0.0,
+    "说明": "u = Kc*(e + 1/Ti*∫e dt + Td*de/dt)，常见于 PLC/工业调节器（Ti=∞ 表示无积分）"
+   },
+   "discrete_positional": {
+    "Kp": 0.3183704382841418,
+    "Ki_times_T": 0.3415628239286192,
+    "Kd_div_T": 0.0,
+    "T_s": 0.04,
+    "说明": "u = Kp*e[k] + (Ki*T)*Σe + (Kd/T)*(e[k]-e[k-1])；若固件把 T 预乘进参数，应填写这里的数值"
+   },
+   "discrete_incremental": {
+    "Kp": 0.3183704382841418,
+    "Ki_times_T": 0.3415628239286192,
+    "Kd_div_T": 0.0,
+    "q0": 0.6599332622127609,
+    "q1": -0.3183704382841418,
+    "q2": 0.0,
+    "说明": "Δu[k] = Kp(e[k]-e[k-1]) + Ki*T*e[k] + Kd/T(e[k]-2e[k-1]+e[k-2]) = q0e[k]+q1e[k-1]+q2e[k-2]"
+   },
+   "matlab_simulink": {
+    "P": 0.3183704382841418,
+    "I": 8.53907059821548,
+    "D": 0.0,
+    "N": null,
+    "说明": "Simulink PID 模块（Parallel 形式）：P + I/s + D*N/(1+N/s)，N=1/微分滤波时间常数；Simulink 为误差侧微分，可在模块中设置设定值权重 c=0 实现测量侧微分"
+   }
+  },
+  "write_confirmation": {
+   "ack": "ACK 120 PID 90120",
+   "readback_verified": true,
+   "readback": {
+    "kp": 0.318370438,
+    "ki": 8.5390706,
+    "kd": 0.0,
+    "setpoint": 41.16,
+    "running": false
+   }
+  },
+  "rest": {
+   "dt": 0.04,
+   "frame_dt": 0.04,
+   "y0": 0.0,
+   "noise_std": 0.0,
+   "quantum": 0.0,
+   "frames": 752,
+   "u_idle": 0.0
+  },
+  "open_loop_attempts": [
+   {
+    "u0": 0.0,
+    "u1": 30.0,
+    "status": "completed",
+    "stop_reason": null,
+    "early_stop": "settled",
+    "samples": 43,
+    "dy": 51.45
+   }
+  ],
+  "open_loop_stop": "settled",
+  "model": {
+   "model": "fopdt",
+   "params": {
+    "K": 1.715000109987609,
+    "tau": 0.0842846880983098,
+    "theta": 0.0
+   },
+   "fit_train_percent": 99.9998810647073,
+   "fit_validation_percent": 99.99987959494428,
+   "candidates": [
+    {
+     "model": "fopdt",
+     "params": {
+      "K": 1.715000109987609,
+      "tau": 0.0842846880983098,
+      "theta": 0.0
+     },
+     "fit_train_percent": 99.9998810647073,
+     "fit_validation_percent": 99.99987959494428
+    },
+    {
+     "model": "ipdt",
+     "params": {
+      "Kv": 3.6189757762156436,
+      "theta": 0.0
+     },
+     "fit_train_percent": 19.431968824248468,
+     "fit_validation_percent": -146.75748763606288
+    }
+   ]
+  },
+  "case": {
+   "id": "AUTO",
+   "name": "全自动整定（由设备辨识生成）",
+   "domain": "全自动",
+   "category": "engineering",
+   "dt": 0.04,
+   "duration_s": 2.9,
+   "step_time": 0.5,
+   "initial_y": 0.0,
+   "target": 41.160000000000004,
+   "output_limits": [
+    -100.0,
+    100.0
+   ],
+   "state_limits": [
+    -450.0,
+    450.0
+   ],
+   "direction": 1,
+   "minimum_hold_s": 0.48,
+   "settling_band_fraction": 0.02,
+   "settling_band_abs": 0.8232,
+   "derivative_filter_tau_s": 0.08,
+   "plant": {
+    "kind": "first_order",
+    "gain": 1.715000109987609,
+    "tau": 0.0842846880983098,
+    "delay_s": 0.0,
+    "offset": 0.0
+   },
+   "sensor": {
+    "quantization": 0.0
+   },
+   "measurement_noise_std": 0.0,
+   "controller": {
+    "mode": "PI",
+    "anti_windup": "conditional",
+    "derivative_on": "measurement"
+   },
+   "baseline_gains": [
+    0.4712636962552695,
+    5.591332267915457,
+    0.0
+   ],
+   "real_data": true,
+   "status": "由设备自动辨识生成",
+   "description": "全自动整定根据开环辨识生成的实验配置；对象模型只用于定初值和预检参数范围，评价全部来自设备实测。"
+  },
+  "initial": {
+   "rule": "IMC 保守（λ=max(τ,3θ)，首次上实物推荐）",
+   "gains": [
+    0.4712636962552695,
+    5.591332267915457,
+    0.0
+   ]
+  },
+  "tune": {
+   "conclusion": "BUDGET_EXHAUSTED",
+   "conclusion_text": "评估次数用尽；保留了历史最佳可行解，不代表已达最优。",
+   "best": [
+    0.3183704382841418,
+    8.53907059821548,
+    0.0
+   ],
+   "bounds": {
+    "kp": [
+     0.11781592406381737,
+     1.885054785021078
+    ],
+    "ki": [
+     1.3978330669788643,
+     22.36532907166183
+    ],
+    "kd": [
+     0.00019436345966958212,
+     1409.1350826044704
+    ]
+   },
+   "model_info_used": [
+    "设备在环（virtual_device，ptp1）：仅使用闭环阶跃实验，未做开环/继电实验",
+    "全自动：辨识模型给出的规则参数（经仿真筛选）作为在环种子"
+   ]
+  },
+  "validation": {
+   "runs": [
+    {
+     "candidate": "整定最佳",
+     "gains": [
+      0.3183704382841418,
+      8.53907059821548,
+      0.0
+     ],
+     "status": "completed",
+     "J": 0.04851729207760467,
+     "readback_verified": true,
+     "normalized_mean_abs_error": 0.0299045187015622,
+     "overshoot_fraction": 0.0014382896015548354,
+     "settling_time_s": 0.19999999999999996,
+     "tail_output_std": 3.552713678800501e-15,
+     "tail_mean_abs_error": 0.0
+    },
+    {
+     "candidate": "规则初值",
+     "gains": [
+      0.4712636962552695,
+      5.591332267915457,
+      0.0
+     ],
+     "status": "completed",
+     "J": 0.09078170376218321,
+     "readback_verified": true,
+     "normalized_mean_abs_error": 0.04544784555611347,
+     "overshoot_fraction": 0.0,
+     "settling_time_s": 0.48,
+     "tail_output_std": 3.552713678800501e-15,
+     "tail_mean_abs_error": 0.0
+    },
+    {
+     "candidate": "整定最佳",
+     "gains": [
+      0.3183704382841418,
+      8.53907059821548,
+      0.0
+     ],
+     "status": "completed",
+     "J": 0.04851729207760467,
+     "readback_verified": true,
+     "normalized_mean_abs_error": 0.0299045187015622,
+     "overshoot_fraction": 0.0014382896015548354,
+     "settling_time_s": 0.19999999999999996,
+     "tail_output_std": 3.552713678800501e-15,
+     "tail_mean_abs_error": 0.0
+    },
+    {
+     "candidate": "规则初值",
+     "gains": [
+      0.4712636962552695,
+      5.591332267915457,
+      0.0
+     ],
+     "status": "completed",
+     "J": 0.09078170376218321,
+     "readback_verified": true,
+     "normalized_mean_abs_error": 0.04544784555611347,
+     "overshoot_fraction": 0.0,
+     "settling_time_s": 0.48,
+     "tail_output_std": 3.552713678800501e-15,
+     "tail_mean_abs_error": 0.0
+    }
+   ],
+   "mean_J": {
+    "整定最佳": 0.04851729207760467,
+    "规则初值": 0.09078170376218321
+   },
+   "final": "整定最佳"
+  },
+  "warnings": [],
+  "log": [
+   {
+    "t": 1792774002.357,
+    "phase": "静止观测",
+    "text": "控制周期 40 ms；静止值 0，噪声 σ=0，量化步长 0"
+   },
+   {
+    "t": 1792774002.357,
+    "phase": "开环辨识",
+    "text": "第 1 次：输出 0 → 30（30% 行程），最长 60s，响应稳定或接近安全边界即停"
+   },
+   {
+    "t": 1792774002.553,
+    "phase": "辨识",
+    "text": "一阶惯性+滞后：K=1.715，τ=0.08428s，θ=0s；验证段拟合度 100%"
+   },
+   {
+    "t": 1792774002.558,
+    "phase": "生成配置",
+    "text": "周期 40ms，窗口 2.40s，目标 0 → 41.16，结构 PI；初值 Kp=0.4713 Ki=5.591 Kd=0（IMC 保守（λ=max(τ,3θ)，首次上实物推荐））"
+   },
+   {
+    "t": 1792774002.558,
+    "phase": "在环整定",
+    "text": "设备在环整定 12 次（目标：smooth）"
+   },
+   {
+    "t": 1792774004.651,
+    "phase": "复测验证",
+    "text": "候选参数交替各复测 2 次"
+   },
+   {
+    "t": 1792774005.365,
+    "phase": "写入",
+    "text": "最终参数已写入并读回核对：Kp=0.3184 Ki=8.539 Kd=0（设备保持 STOP）"
+   }
+  ]
+ },
+ "id": "E20261024-004645-e53f",
+ "created": "2026-10-24 00:46:45",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "config_id": "e78517aee768",
+ "has_trace": true,
+ "samples": 43
+}

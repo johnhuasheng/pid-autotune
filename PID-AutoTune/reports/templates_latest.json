@@ -1,0 +1,452 @@
+[
+ {
+  "id": "HT01",
+  "name": "恒温箱/鱼缸加热（°C，含传感滞后）",
+  "objective": "no_overshoot",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   3.66229323720148,
+   0.014971569209876783,
+   0.002821260558589316
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 4.9,
+  "nmae": 0.079618172091922,
+  "overshoot": 0.0014481817038545484,
+  "settling": 638.0,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "HT02",
+  "name": "水浴/工艺加热（二阶+滞后，加冷水扰动）",
+  "objective": "disturbance",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   3.631005359622222,
+   0.022776733786733293,
+   0.005307407899198194
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 3.7,
+  "nmae": 0.055785862513214726,
+  "overshoot": 0.008788828079325286,
+  "settling": 2589.0,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "FAN01",
+  "name": "散热风扇控温（反作用）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   4.71671287956174,
+   0.2359048053156576,
+   0.0008324761843430823
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 2.0,
+  "nmae": 0.06877349550960765,
+  "overshoot": 0.017402200392368884,
+  "settling": 37.8,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "ROOM01",
+  "name": "房间/温室温度（大惯性，室外降温扰动）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   10.328374922185898,
+   0.007983950341246736,
+   0.16513921884506194
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 3.5,
+  "nmae": 0.14142106526743123,
+  "overshoot": 0.05965939000373144,
+  "settling": 12500.0,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "LUX01",
+  "name": "恒照度 LED 台灯（环境光扰动，2021 K 题）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.0364141104158604,
+   7.358804664370916,
+   4.1195992067349804e-07
+  ],
+  "inner_gains": null,
+  "baseline_task": "3/3",
+  "elapsed_s": 3.1,
+  "nmae": 0.009922060671600787,
+  "overshoot": 0.14361969823560147,
+  "settling": 1.349,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "MOT01",
+  "name": "直流电机调速（rpm，编码器量化，负载扰动）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   0.013077369839425122,
+   1.4255032330375652,
+   5.26673503377614e-08
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 1.2,
+  "nmae": 0.010492474537780567,
+  "overshoot": 0.00023456059440786703,
+  "settling": 0.027999999999999997,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "MOT02",
+  "name": "电机位置伺服（串级：位置环→速度环）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   18.629116276747904,
+   0.0,
+   0.0
+  ],
+  "inner_gains": [
+   0.02916862668677838,
+   4.953392655412206,
+   0.0
+  ],
+  "baseline_task": null,
+  "elapsed_s": 0.9,
+  "nmae": 0.009814801174222065,
+  "overshoot": 0.0012266350082678439,
+  "settling": 0.03899999999999999,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "BUCK01",
+  "name": "Buck 稳压（电压环，负载突变）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.04794159138708969,
+   357.9871716583579,
+   1.415432150134645e-05
+  ],
+  "inner_gains": null,
+  "baseline_task": "2/3",
+  "elapsed_s": 1.1,
+  "nmae": 0.01343361040350372,
+  "overshoot": 0.028951984015070487,
+  "settling": null,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "TF01",
+  "name": "自定义传递函数 1/(10s+1)（MATLAB 视频同款）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   104.98463439256462,
+   97.58625788923837,
+   0.003124687909466348
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 8.8,
+  "nmae": 0.008940440782163715,
+  "overshoot": 0.0,
+  "settling": 1.1099999999999999,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "TF02",
+  "name": "非最小相位对象 (-2s+1)/((5s+1)(s+1))",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   0.9845921631978893,
+   0.17723289113695356,
+   0.00010747299276071293
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 7.5,
+  "nmae": 0.0963868660775765,
+  "overshoot": 0.01017556229759875,
+  "settling": 8.98,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "INT01",
+  "name": "储罐液位（积分对象，排水扰动）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   0.04479529072234277,
+   0.3744894013809067,
+   7.377590377092461e-06
+  ],
+  "inner_gains": null,
+  "baseline_task": null,
+  "elapsed_s": 1.9,
+  "nmae": 0.08134097123911106,
+  "overshoot": 0.10993175817639653,
+  "settling": 161.3,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "C15I",
+  "name": "风板角度控制（2015 I 题）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   1.022101968471216,
+   0.9952906295294104,
+   1.548624766044531e-05
+  ],
+  "inner_gains": null,
+  "baseline_task": "2/2",
+  "elapsed_s": 2.1,
+  "nmae": 0.030447703388779175,
+  "overshoot": 0.008799951042590355,
+  "settling": 1.9,
+  "task": "2/2",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C15I-L",
+  "name": "风板角度控制·加挂 10g 重物（2015 I 题发挥）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.9198687433920341,
+   1.2793202408585103,
+   1.57084753516295e-05
+  ],
+  "inner_gains": null,
+  "baseline_task": "2/2",
+  "elapsed_s": 2.7,
+  "nmae": 0.02622981199268095,
+  "overshoot": 0.002781118685859241,
+  "settling": 2.01,
+  "task": "2/2",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C15B",
+  "name": "风力摆制动到静止（2015 B 题 基本(4)）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.004999999999999999,
+   0.0,
+   0.9868588133814387
+  ],
+  "inner_gains": null,
+  "baseline_task": "1/2",
+  "elapsed_s": 1.2,
+  "nmae": 0.06069172760508375,
+  "overshoot": 0.2693877209537633,
+  "settling": 2.72,
+  "task": "2/2",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C17B",
+  "name": "滚球定位（2017 B / 2015 J / 2026 H 题，单轴）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.1624699825132591,
+   0.0,
+   0.16525308370476324
+  ],
+  "inner_gains": null,
+  "baseline_task": "2/2",
+  "elapsed_s": 1.4,
+  "nmae": 0.055722323724243863,
+  "overshoot": 0.017654641132726225,
+  "settling": 2.28,
+  "task": "2/2",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C26H",
+  "name": "车载平衡滚球 ±5cm 往返（2026 H 题 要求3）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   1.4255054867502253,
+   0.0,
+   0.5341717813310358
+  ],
+  "inner_gains": null,
+  "baseline_task": "4/4",
+  "elapsed_s": 0.6,
+  "nmae": 0.13661206073976662,
+  "overshoot": 0.013182702498888154,
+  "settling": 1.26,
+  "task": "4/4",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C24F",
+  "name": "磁悬浮高度控制（2024 F 题，吸引式简化）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   1.2886314136069363,
+   5.8554016101796575,
+   0.03174102007719593
+  ],
+  "inner_gains": null,
+  "baseline_task": "1/3",
+  "elapsed_s": 3.4,
+  "nmae": 0.09195009122360047,
+  "overshoot": 0.7133018417214756,
+  "settling": 1.7654999999999998,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C23E",
+  "name": "云台追踪：阶跃对准 + 匀速跟踪（2023 E / 2025 E 题）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.2096467379615501,
+   0.05862535555388237,
+   0.023297125066795658
+  ],
+  "inner_gains": null,
+  "baseline_task": "3/3",
+  "elapsed_s": 2.1,
+  "nmae": 0.06402437363498711,
+  "overshoot": 0.14237917899631344,
+  "settling": 0.856,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "C21F",
+  "name": "循迹小车横向偏差（2021 F / 2025 E / 2024 H 题）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   2.1624004550286564,
+   0.0,
+   0.322852541434247
+  ],
+  "inner_gains": null,
+  "baseline_task": "1/3",
+  "elapsed_s": 1.1,
+  "nmae": 0.18617883091025,
+  "overshoot": 0.4456573974208582,
+  "settling": null,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "5/9"
+ },
+ {
+  "id": "C17C",
+  "name": "四旋翼单轴姿态（串级：角度→角速度）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   13.425619004364375,
+   0.0,
+   0.0
+  ],
+  "inner_gains": [
+   0.019237091100027727,
+   0.004051435359269565,
+   0.00027456895957162565
+  ],
+  "baseline_task": null,
+  "elapsed_s": 0.8,
+  "nmae": 0.04215109101631809,
+  "overshoot": 0.0092719895228365,
+  "settling": 0.188,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "BAL01",
+  "name": "平衡车直立环（倒立摆，开环不稳定）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.3849912064772008,
+   0.0,
+   0.04620870940227415
+  ],
+  "inner_gains": null,
+  "baseline_task": "3/3",
+  "elapsed_s": 0.5,
+  "nmae": 0.0732538642163861,
+  "overshoot": 0.018846571960286468,
+  "settling": 2.38,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ },
+ {
+  "id": "BAL02",
+  "name": "平衡车速度环+直立环（串级）",
+  "objective": "balanced",
+  "conclusion": "BUDGET_EXHAUSTED",
+  "gains": [
+   11.059869434355594,
+   7.0453893029462025,
+   0.0
+  ],
+  "inner_gains": [
+   0.7039772000886175,
+   0.0,
+   0.0813031593040101
+  ],
+  "baseline_task": null,
+  "elapsed_s": 1.0,
+  "nmae": 0.0709373301746481,
+  "overshoot": 0.19514863578323144,
+  "settling": 3.9699999999999998,
+  "validation_completed": "9/9"
+ },
+ {
+  "id": "AIR01",
+  "name": "风管悬浮球高度（2023 I 题气垫/风机悬浮类）",
+  "objective": "task",
+  "conclusion": "TARGET_MET",
+  "gains": [
+   0.9539997056283227,
+   0.9536155635268366,
+   0.2778684676188269
+  ],
+  "inner_gains": null,
+  "baseline_task": "2/3",
+  "elapsed_s": 4.2,
+  "nmae": 0.180965283892826,
+  "overshoot": 0.5027441391171422,
+  "settling": 3.44,
+  "task": "3/3",
+  "validation_completed": "9/9",
+  "validation_task_all_pass": "9/9"
+ }
+]

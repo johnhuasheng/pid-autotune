@@ -1,0 +1,252 @@
+{
+  "date": "2026-10-20",
+  "files_excluding_this_manifest": [
+    {
+      "path": "00_先读我.md",
+      "bytes": 3361,
+      "sha256": "09f629a858afcea5bdb558990decf92d8fc63cab2eba172be32cefc459799630"
+    },
+    {
+      "path": "01_开发需求/产品需求与实施顺序.md",
+      "bytes": 4555,
+      "sha256": "d4721213c16f6b054c7e3f695239d17b2a4aa657aee5595302ff9488cb01fb76"
+    },
+    {
+      "path": "01_开发需求/控制约定与数据协议.md",
+      "bytes": 3444,
+      "sha256": "3cfb8a96640933129431e587fd77b4a97b1d9cabe478f961be0e728aa9dc1b4b"
+    },
+    {
+      "path": "01_开发需求/验收标准与测试清单.md",
+      "bytes": 3687,
+      "sha256": "3f4d884a343c034661e2071f48fcda165ade4f0f08b0cec31b95a75728623fe4"
+    },
+    {
+      "path": "02_场景库/场景使用说明.md",
+      "bytes": 1300,
+      "sha256": "9e67fd4a8fe2fe39e18de426c24b9f4ca7c70a6ca8c0d19bfbc0365a6cc1c729"
+    },
+    {
+      "path": "02_场景库/应用场景.csv",
+      "bytes": 8917,
+      "sha256": "7bf56fcba8d9af3b9ad0d6392dc312820d2b1044aa9afba241fc4c6c19ef61ff"
+    },
+    {
+      "path": "02_场景库/应用场景.json",
+      "bytes": 19036,
+      "sha256": "f59483a9bdb792eaa236d9fc4a0436be1f30e91fb4188145b281e3eaac169174"
+    },
+    {
+      "path": "03_评测基准/benchmark_runner.py",
+      "bytes": 9935,
+      "sha256": "45b7d7236bdf257e025d053e41b11c28fe0d2d70786e19b26137d585f924076f"
+    },
+    {
+      "path": "03_评测基准/cases.json",
+      "bytes": 8917,
+      "sha256": "a730361e46ead2371431128018de05d63efb42f477be4f0ddd569934aca6a163"
+    },
+    {
+      "path": "03_评测基准/expected_diagnostics.json",
+      "bytes": 766,
+      "sha256": "080f77d2f919005d12cca0f2b00870320b080b2298e811f83b1b78c01eb6b313"
+    },
+    {
+      "path": "03_评测基准/README.md",
+      "bytes": 2852,
+      "sha256": "70edc8a60fe5c439ecb1c779ecad0169ba8390cd9f5f2ad4980ff71b7086ad0e"
+    },
+    {
+      "path": "03_评测基准/test_benchmarks.py",
+      "bytes": 2695,
+      "sha256": "f95da896ce050efbf88f2ae4eeb978498f327e9ee52735d3f8766b7e30a76cbb"
+    },
+    {
+      "path": "04_真实赛题/2015_A_双向DC-DC变换器.pdf",
+      "bytes": 252196,
+      "sha256": "e576aba8e51f152dde88d74e0f3034be7f11f4b1adccd4452c2c894e2b91c8c8"
+    },
+    {
+      "path": "04_真实赛题/2015_B_风力摆控制系统.pdf",
+      "bytes": 291978,
+      "sha256": "e5c71e2337be67ab91f40f6f14ad858c5f83586bf29e1f9035226c13cb80bba0"
+    },
+    {
+      "path": "04_真实赛题/2015_I_风板控制装置.pdf",
+      "bytes": 291817,
+      "sha256": "dfc85d5de55ee569cd27cb5b2a145c1b77b4d27a066dae01c00200b2fb522737"
+    },
+    {
+      "path": "04_真实赛题/2017_B_滚球控制系统.pdf",
+      "bytes": 336362,
+      "sha256": "e901d44b5e54f4995ea7a826d463046a5065603b7830fd9b76a1e160a472a965"
+    },
+    {
+      "path": "04_真实赛题/2017_L_自动泊车系统.pdf",
+      "bytes": 168968,
+      "sha256": "345115f695ff0177ae51a2714feb5f6e786cb65c523b09f0e5e826406148483d"
+    },
+    {
+      "path": "04_真实赛题/2021_F_智能送药小车.pdf",
+      "bytes": 610023,
+      "sha256": "177bdab50a982ff80a93314df19394970a6ba603e4bda60bea797c114641cf5c"
+    },
+    {
+      "path": "04_真实赛题/2022_A_单相交流电子负载.pdf",
+      "bytes": 202112,
+      "sha256": "972bdf9dffe8f247aed26a83ed6fdad5263956115c4456d03ed56f497b05feef"
+    },
+    {
+      "path": "04_真实赛题/2023_E_运动目标控制与自动追踪系统.pdf",
+      "bytes": 230727,
+      "sha256": "6aa29c45410623ebb21d8c962296a86de1a57fe9389871065f873d83877c0799"
+    },
+    {
+      "path": "04_真实赛题/2024_F题_磁悬浮实验装置.pdf",
+      "bytes": 206368,
+      "sha256": "e5d88f4f86b749dc1e1e4c5bdc0b3650891783cbfba2bb7ee727e0d6767aa991"
+    },
+    {
+      "path": "04_真实赛题/2025_E题_简易自行瞄准装置.pdf",
+      "bytes": 834451,
+      "sha256": "893aee9644ce3367780ae32fc5658043382fa28ab9118c450f00ad4f71ad939c"
+    },
+    {
+      "path": "04_真实赛题/2025_G题_电路模型探究装置.pdf",
+      "bytes": 557862,
+      "sha256": "e12e1fafc1be88b06817ec3e91597a41809d92f070f9af0f933114741c3efc8a"
+    },
+    {
+      "path": "04_真实赛题/2026_H题_车载平衡滚球运动控制系统.pdf",
+      "bytes": 492908,
+      "sha256": "0bfe06be548845f7fe51cd9097efad32e69b75f532214d16eec43ae4f0afd651"
+    },
+    {
+      "path": "04_真实赛题/原题与控制能力映射.md",
+      "bytes": 3525,
+      "sha256": "daa29647f51bd110946ac50ef94474dc47cea4c14f23185bce32bc9fd398e6b2"
+    },
+    {
+      "path": "04_真实赛题/完整电赛题库_2015-2026.zip",
+      "bytes": 41574087,
+      "sha256": "7b24a71e1838f17cc521324ad7f79dabd40efd7711252769a21deb4f9ca4003e"
+    },
+    {
+      "path": "04_真实赛题/选题来源.json",
+      "bytes": 4644,
+      "sha256": "ba815bd97e6c81d1afc9871baa6fd9a9c2662a6d562823f96fbadd97faed0b74"
+    },
+    {
+      "path": "05_参考资料/sources.json",
+      "bytes": 3815,
+      "sha256": "846f270badeb14a19dc3173d776890cd2318c814ef3ba861d6971517c580148d"
+    },
+    {
+      "path": "05_参考资料/来源与使用边界.md",
+      "bytes": 4155,
+      "sha256": "5b19cb05a341af430ced475bd882f48047167df41f0272d8b82382216a641836"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/F01.csv",
+      "bytes": 131395,
+      "sha256": "53e9b347237a024b1ab622f5de7ace10380815833bfba130991a1b23b2ad5087"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/L01.csv",
+      "bytes": 308250,
+      "sha256": "60fbefa60fd897c6d99332447cdcf19495e0135daa6d83b019c1b6fcca713510"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/M01.csv",
+      "bytes": 93552,
+      "sha256": "ad540dddd07c138caa0dd2fe08aa83abd6fdccffd1aab711ebe842d6d28dd849"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/M02.csv",
+      "bytes": 128596,
+      "sha256": "1e1bad9411d7973add4b9faff31f31df532b571fd5c6512fcb1689334392597a"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/N01.csv",
+      "bytes": 213657,
+      "sha256": "9530dc1d2c4ea05b44a6698c75bcca9464856eb54954f93f0288ac81fe7b40b2"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/P01.csv",
+      "bytes": 212827,
+      "sha256": "7ac26046633f6da8ed3be988d17e84e70f99f82d439ca1589b6712c63789d2a2"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/P02.csv",
+      "bytes": 261656,
+      "sha256": "0088e8956fa148d7f03856b2acd019db75a32f25e725349642375bdb2c1fbe9f"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/R01.csv",
+      "bytes": 128272,
+      "sha256": "5882812974fabd20e5ab26a358df7c29d593eefd767b9991ad7c8f455eb0bcf7"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/S01.csv",
+      "bytes": 342464,
+      "sha256": "aafaaec1dd5ad2df876bc131073f1c86acb13984940d0cbe003701f54fd52bb0"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/summary.json",
+      "bytes": 11175,
+      "sha256": "d363131b8bbaf0060e5ea3943494eed28ad3e771c7881472ebb042f1a2996578"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/T01.csv",
+      "bytes": 139100,
+      "sha256": "5294d96ce4624e5a37d39511878c5ad1b6f9a42fdb4131cf9ce107ad949dfbc1"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/T02.csv",
+      "bytes": 208298,
+      "sha256": "950108e9307a9c53e28f773f8f77403942bb34a5f6ca17f43b4374ab4e673b5e"
+    },
+    {
+      "path": "06_示例数据/baseline_seed0/V01.csv",
+      "bytes": 83682,
+      "sha256": "2cb41d10b5aac0d3ba8ba3a69807861063eef598f4279ad2895f9c52ee678673"
+    },
+    {
+      "path": "06_示例数据/benchmark_validation.json",
+      "bytes": 2226,
+      "sha256": "30e35a27f16645b453e1dab5cd84b12b9491d9802f1f0173e2da1d2174e16d61"
+    },
+    {
+      "path": "06_示例数据/pdf检查记录.json",
+      "bytes": 353,
+      "sha256": "c98e3fc06149b7be3792a07e8739692f77befe5a61198bcdcebfa6eab0a156cc"
+    },
+    {
+      "path": "06_示例数据/数据说明.md",
+      "bytes": 616,
+      "sha256": "3c15b5c63047780401d59c1af7a9f47801ae9006b59dca3e16262bddc1a7a508"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 881,
+      "sha256": "ffacb96a8c773413770bcb90eab8bfaffbbea6d2b6384ccabf37aae2e8dc9fe4"
+    },
+    {
+      "path": "给Claude的完整开发说明.md",
+      "bytes": 41398,
+      "sha256": "e0508242dd937558075f684ef4d90b9c0e630aec3b89ff600581e7c480104e6a"
+    },
+    {
+      "path": "给Claude的开发任务.txt",
+      "bytes": 3631,
+      "sha256": "340b0da31585798994bd2657239748abe2277ba6b1d90fcf2b9b537c12aa8acc"
+    }
+  ],
+  "checks": {
+    "json_and_python_parse": true,
+    "local_markdown_links_exist": true,
+    "scene_and_case_references_match": true,
+    "original_exam_files_preserved": true,
+    "baseline_and_nine_checks_executed": true
+  }
+}

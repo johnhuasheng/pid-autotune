@@ -1,0 +1,257 @@
+{
+ "kind": "autotune",
+ "source": "simulation",
+ "project_id": "default",
+ "template_id": "T01",
+ "case_name": "慢一阶温度型响应",
+ "case": {
+  "id": "T01",
+  "name": "慢一阶温度型响应",
+  "dt": 0.05,
+  "duration_s": 80.0,
+  "step_time": 1.0,
+  "initial_y": 0.0,
+  "target": 1.0,
+  "direction": 1,
+  "output_limits": [
+   0,
+   3
+  ],
+  "state_limits": [
+   -5.0,
+   5.0
+  ],
+  "baseline_gains": [
+   3,
+   0.4,
+   0
+  ],
+  "minimum_hold_s": 0.5,
+  "settling_band_fraction": 0.02,
+  "derivative_filter_tau_s": 0.02,
+  "plant": {
+   "kind": "first_order",
+   "gain": 1.0,
+   "tau": 12.0
+  },
+  "units": "normalized synthetic units",
+  "real_data": false
+ },
+ "job_id": "J20261024-005224-acfc",
+ "status": "completed",
+ "conclusion": "CANCELLED",
+ "request": {
+  "budget": 500,
+  "initial": [
+   0.2,
+   0,
+   0
+  ]
+ },
+ "result": {
+  "algorithm": "hybrid-search-1.0",
+  "search_seed": 0,
+  "objective": "balanced",
+  "weights": {
+   "iae": 1.0,
+   "overshoot": 0.5,
+   "settling": 0.3,
+   "tv": 0.01,
+   "tail": 2.0,
+   "noise": 0.05
+  },
+  "constraints": {},
+  "targets": {},
+  "mode": "PID",
+  "locks": {},
+  "active_parameters": [
+   "kp",
+   "ki",
+   "kd"
+  ],
+  "bounds": null,
+  "robust_level": "nominal",
+  "scenarios": [
+   "标称"
+  ],
+  "info_mode": "experiment",
+  "model_info_used": [
+   "继电反馈实验：Ku=391.9, Pu=0.1333 s",
+   "开环阶跃实验拟合 FOPDT：K=0.9997, τ=11.96, θ=0.0449（拟合度 100%）"
+  ],
+  "identification": [
+   {
+    "kind": "relay_test",
+    "status": "completed",
+    "analysis": {
+     "Ku": 391.9282050256069,
+     "Pu": 0.13333333333333522,
+     "amplitude": 0.004169703467071739,
+     "relay_h": 1.2835168017666838,
+     "relay_u0": 0.8556778678444559,
+     "cycles": 628,
+     "note": "继电描述函数近似（偏置自适应后取最后几个周期），Ku/Pu 为估计值"
+    },
+    "h": 1.35,
+    "u0": 0.8556778678444559,
+    "samples": 1600
+   },
+   {
+    "kind": "step_test",
+    "status": "completed",
+    "stop_reason": null,
+    "du": 0.6000000000000001,
+    "model": "fopdt",
+    "params": {
+     "K": 0.9996544480214137,
+     "tau": 11.962824250142557,
+     "theta": 0.044897327494391445
+    },
+    "fit_percent": 99.68725484317802
+   }
+  ],
+  "rule_seeds": [],
+  "budget": 500,
+  "evaluations": 1,
+  "simulations": 3,
+  "elapsed_s": 0.693,
+  "stop_reason": "cancelled",
+  "conclusion": "CANCELLED",
+  "conclusion_text": "用户取消；停止后未再运行新实验，保留取消前的最佳可行解。",
+  "model_infeasible_evidence": null,
+  "best": {
+   "index": 1,
+   "stage": "initial",
+   "gains": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "J": 2.821465754648313,
+   "score": 2.821465754648313,
+   "feasible": true,
+   "violations": {},
+   "target_gaps": {},
+   "targets_met": true,
+   "scenarios": [
+    {
+     "name": "标称",
+     "J": 2.821465754648313,
+     "status": "completed"
+    }
+   ],
+   "elapsed_s": 0.012,
+   "metrics": {
+    "iae": 67.5028574781795,
+    "normalized_mean_abs_error": 0.8544665503567024,
+    "overshoot_fraction": 0.0,
+    "settling_time_s": null,
+    "tail_mean_abs_error": 0.8334274005555737,
+    "saturation_fraction": 0.0,
+    "output_total_variation": 0.033320954139026165,
+    "disturbance_recovery_time_s": null
+   },
+   "task": null,
+   "margins": null
+  },
+  "best_infeasible_candidate": null,
+  "baseline": {
+   "index": 1,
+   "stage": "initial",
+   "gains": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "J": 2.821465754648313,
+   "score": 2.821465754648313,
+   "feasible": true,
+   "violations": {},
+   "target_gaps": {},
+   "targets_met": true,
+   "scenarios": [
+    {
+     "name": "标称",
+     "J": 2.821465754648313,
+     "status": "completed"
+    }
+   ],
+   "elapsed_s": 0.012,
+   "metrics": {
+    "iae": 67.5028574781795,
+    "normalized_mean_abs_error": 0.8544665503567024,
+    "overshoot_fraction": 0.0,
+    "settling_time_s": null,
+    "tail_mean_abs_error": 0.8334274005555737,
+    "saturation_fraction": 0.0,
+    "output_total_variation": 0.033320954139026165,
+    "disturbance_recovery_time_s": null
+   },
+   "task": null,
+   "margins": null
+  },
+  "improvement": {
+   "baseline_gains": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "baseline_normalized_iae": 0.8544665503567024,
+   "best_normalized_iae": 0.8544665503567024,
+   "relative_improvement": 0.0,
+   "baseline_feasible": true,
+   "baseline_score": 2.821465754648313,
+   "best_score": 2.821465754648313,
+   "objective_improvement": 0.0
+  },
+  "unmet_targets": [],
+  "validation": null,
+  "margins": null,
+  "history": [
+   {
+    "index": 1,
+    "stage": "initial",
+    "gains": [
+     0.2,
+     0.0,
+     0.0
+    ],
+    "J": 2.821465754648313,
+    "score": 2.821465754648313,
+    "feasible": true,
+    "violations": {},
+    "target_gaps": {},
+    "targets_met": true,
+    "scenarios": [
+     {
+      "name": "标称",
+      "J": 2.821465754648313,
+      "status": "completed"
+     }
+    ],
+    "elapsed_s": 0.012,
+    "metrics": {
+     "iae": 67.5028574781795,
+     "normalized_mean_abs_error": 0.8544665503567024,
+     "overshoot_fraction": 0.0,
+     "settling_time_s": null,
+     "tail_mean_abs_error": 0.8334274005555737,
+     "saturation_fraction": 0.0,
+     "output_total_variation": 0.033320954139026165,
+     "disturbance_recovery_time_s": null
+    },
+    "task": null,
+    "margins": null
+   }
+  ],
+  "loop": "outer",
+  "case_id": "T01",
+  "normalization_note": "IAE 按 |阶跃幅值|×窗口时长归一化；调节时间按窗口时长归一化；输出全变差按输出量程归一化；评价信号为仿真真值"
+ },
+ "id": "E20261024-005225-701f",
+ "created": "2026-10-24 00:52:25",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "config_id": "89543a3b7b13"
+}

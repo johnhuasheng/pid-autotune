@@ -1,0 +1,176 @@
+{
+ "kind": "device_trial",
+ "source": "serial_device",
+ "project_id": "jiangxie-kit",
+ "template_id": "JXFW",
+ "case_name": "江协套件·PTP-1 固件实物定速（已实物验证）",
+ "case": {
+  "direction": 1,
+  "minimum_hold_s": 0.5,
+  "settling_band_fraction": 0.02,
+  "derivative_filter_tau_s": 0.0,
+  "state_limits": [
+   -200,
+   200
+  ],
+  "real_data": false,
+  "category": "teaching",
+  "status": "已实物验证（江协套件 STM32F103 + 12V 编码器电机，PTP-1 固件，2026-10-23）",
+  "id": "JXFW",
+  "name": "江协套件·PTP-1 固件实物定速（已实物验证）",
+  "domain": "自学·江协 PID 套件",
+  "scenario_ids": [
+   "SC014"
+  ],
+  "dt": 0.04,
+  "duration_s": 6.0,
+  "step_time": 0.5,
+  "initial_y": 0.0,
+  "target": 50.0,
+  "output_limits": [
+   -100,
+   100
+  ],
+  "baseline_gains": [
+   0.1461,
+   9.48,
+   0.0
+  ],
+  "plant": {
+   "kind": "first_order",
+   "gain": 2.1,
+   "tau": 0.062,
+   "deadband": 5.5
+  },
+  "sensor": {
+   "quantization": 1.0
+  },
+  "settling_band_abs": 2.0,
+  "controller": {
+   "anti_windup": "conditional",
+   "derivative_on": "measurement",
+   "mode": "PI"
+  },
+  "kit": {
+   "name": "江协 PID 套件",
+   "T": 0.04,
+   "knob_full_scale": 2.0,
+   "project_root": "自学pid/我的工程",
+   "lesson": "02",
+   "project": "firmware/jiangxie_f103_ptp1（本软件提供的 PTP-1 固件）"
+  },
+  "units": {
+   "y": "编码器计数/40ms",
+   "u": "PWM %",
+   "t": "s"
+  },
+  "description": "复现你的课程 02（firmware/jiangxie_f103_ptp1（本软件提供的 PTP-1 固件））。与 firmware/jiangxie_f103_ptp1 的算法一致（条件积分抗饱和、微分作用于测量）。初值是 2026-10-23 在实物上设备在环自动整定 14 次得到的最佳 PI：目标 50 重复 3 次调节时间 0.12s、超调 ≤2 计数、NMAE 2.8%，输出总变差约为 IMC 保守参数（Kp0.4439 Ki7.154）的一半；目标 80 与反转 −50 同样稳定。注意：仿真对这组小 Kp 参数预测的超调（约 9%）比实物（2~4%）偏大，说明一阶+死区模型在低速区不够精确，实物结果以实测为准。对象参数：增益 2.1 计数/(40ms·%)、死区 5.5% 由 12V 供电下 COM7 只读数据与 OLED 读数的 5 个稳态点拟合（与课程 11 的输出偏移 6 吻合；仅用 ST-Link 3.3V 供电时转速会低很多）；时间常数 0.062s 由 2026-10-23 实物开环阶跃（0→30% PWM，稳态 51.2 计数/40ms，验证拟合度 98%）测得，换负载/电源后请重新辨识。增益按本软件并联连续形式填写，原工程写法见工作台“原工程写法”一行与代码导出。"
+ },
+ "gains": [
+  0.2,
+  2.5,
+  0.0
+ ],
+ "inner_gains": null,
+ "seed": null,
+ "status": "completed",
+ "result": {
+  "status": "completed",
+  "stop_reason": null,
+  "gains": [
+   0.2,
+   2.5,
+   0.0
+  ],
+  "source": "serial_device",
+  "protocol": "ptp1",
+  "frames": 151,
+  "frames_rejected": 0,
+  "write_confirmation": {
+   "ack": "ACK 58 PID 1601577",
+   "readback_verified": true,
+   "readback": {
+    "kp": 0.2,
+    "ki": 2.5,
+    "kd": 0.0,
+    "setpoint": 50.0,
+    "running": false
+   }
+  },
+  "metrics": {
+   "valid": true,
+   "iae": 13.16000000000001,
+   "normalized_mean_abs_error": 0.04802919708029197,
+   "rmse": 7.139383931384278,
+   "overshoot_fraction": 0.02,
+   "tail_mean_error": 0.0,
+   "tail_mean_abs_error": 0.3076923076923077,
+   "settling_time_s": 0.8,
+   "settling_band_abs": 2.0,
+   "observed_window_s": 5.480000000000005,
+   "settling_is_finite_observation_only": true,
+   "saturation_fraction": 0.0,
+   "output_total_variation": 32.699989999999964,
+   "tail_output_std": 0.15080943015927653,
+   "evaluation_signal": "plant_y_true (simulation-only ground truth)",
+   "itae": 7.808000000000006,
+   "ise": 279.3200000000002,
+   "mean_abs_output": 28.43137802919708,
+   "oscillation_crossings": 0,
+   "normalization": {
+    "amplitude": 50.0,
+    "window_s": 5.480000000000005,
+    "band_abs": 2.0
+   },
+   "segments": [
+    {
+     "type": "setpoint",
+     "t_start": 0.56,
+     "t_end": 6.04,
+     "iae": 13.16000000000001,
+     "samples": 137,
+     "from": 0.0,
+     "to": 50.0,
+     "amplitude": 50.0,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.8,
+     "band_abs": 2.0,
+     "rise_time_s": 0.4800000000000001,
+     "peak_time_s": 1.7199999999999998,
+     "tail_mean_abs_error": 0.3076923076923077,
+     "tail_mean_error": 0.0
+    }
+   ],
+   "rise_time_s": 0.4800000000000001,
+   "peak_time_s": 1.7199999999999998
+  },
+  "evaluation_signal": "设备回报的测量值（含噪声，非真值）",
+  "device_info": "INFO PTP-1 jiangxie-f103-speed CAP=PID,SP,RUN,STOP,GET,OUT DT_MS=40 REPORT_EVERY=1",
+  "pre_run_rest": {
+   "rested": true,
+   "waited_s": 0.259,
+   "y": 0.0,
+   "band": 2.0
+  }
+ },
+ "diagnosis": [
+  {
+   "level": "ok",
+   "code": "GOOD",
+   "text": "响应在当前指标口径下表现良好。",
+   "suggestion": "可做鲁棒性验证（参数变化/噪声种子）后再用于实物。"
+  }
+ ],
+ "task_report": null,
+ "task_summary": null,
+ "note": null,
+ "data_origin": "serial_device",
+ "id": "E20261024-002201-6e6b",
+ "created": "2026-10-24 00:22:01",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "config_id": "bae342694405",
+ "has_trace": true,
+ "samples": 151
+}

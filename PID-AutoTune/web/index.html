@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID-AutoTune 自动整定平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M4 22 C9 22 10 8 15 8 S20 18 24 15 S27 13 28 13' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v=1.6.0">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo"></span><b>PID-AutoTune</b><span class="sub">本地 PID 仿真 · 自动整定 · 实验管理</span></div>
+  <div class="top-right">
+    <label class="proj">项目 <select id="projectSel"></select></label>
+    <button class="ghost small" id="newProjectBtn" title="新建项目">＋</button>
+    <span id="serverState" class="badge">连接中…</span>
+    <button class="ghost small" id="themeBtn" title="切换明暗">◐</button>
+    <button class="danger small" id="shutdownBtn">关闭服务</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="library">场景与赛题</button>
+  <button data-tab="bench" class="active">调参工作台</button>
+  <button data-tab="robust">鲁棒性/频域</button>
+  <button data-tab="ident">辨识实验</button>
+  <button data-tab="csv">数据分析 CSV</button>
+  <button data-tab="device">设备接入</button>
+  <button data-tab="code">代码导出</button>
+  <button data-tab="records">实验记录</button>
+  <button data-tab="ai">AI 协作</button>
+  <button data-tab="about">支持清单/约定</button>
+</nav>
+
+<main>
+<!-- ============ 场景库 ============ -->
+<section id="tab-library" class="tab">
+  <div class="toolbar">
+    <input id="libSearch" placeholder="搜索：温控、电机、滚球、2015、磁悬浮…">
+    <div class="seg" id="libFilter">
+      <button data-f="all" class="on">全部</button><button data-f="competition">竞赛赛题</button><button data-f="engineering">工程/生活</button>
+      <button data-f="teaching">教学科研</button><button data-f="kit">自学·江协套件</button><button data-f="benchmark">独立基准</button>
+    </div>
+  </div>
+  <div id="libGrid" class="cards"></div>
+  <h3>场景目录（资料包 36 条 + 新增）<small>“规划/待建模”表示尚未实现，不代表已支持</small></h3>
+  <div class="table-wrap"><table id="scTable" class="table"></table></div>
+</section>
+
+<!-- ============ 工作台 ============ -->
+<section id="tab-bench" class="tab active">
+  <div class="bench">
+    <aside class="panel cfg" id="cfgPanel">
+      <div class="panel-h"><b id="caseTitle">未载入模板</b><span id="caseStatus" class="badge muted"></span></div>
+      <p id="caseDesc" class="desc"></p>
+      <details open><summary>被控对象</summary><div id="plantForm" class="form"></div></details>
+      <details open><summary>实验与目标</summary><div id="expForm" class="form"></div></details>
+      <details open><summary>控制器约定</summary><div id="ctlForm" class="form"></div></details>
+      <details id="cascadeBox"><summary>串级内环</summary><div id="innerForm" class="form"></div></details>
+      <details><summary>高级：目标剖面 / 扰动 / 参数事件 / 传感器（JSON）</summary>
+        <div class="form">
+          <label class="full">设定值剖面 setpoint_profile<textarea id="jsProfile" rows="3" placeholder='[{"t":1,"value":1},{"t":5,"value":0.5,"ramp_s":1}]'></textarea></label>
+          <label class="full">扰动 disturbances<textarea id="jsDist" rows="3" placeholder='[{"t":3,"value":-0.3,"until":4}]'></textarea></label>
+          <label class="full">对象参数事件 plant_events<textarea id="jsEvents" rows="2" placeholder='[{"t":5,"set":{"mass":1.5}}]'></textarea></label>
+          <label class="full">传感器 sensor<textarea id="jsSensor" rows="2" placeholder='{"quantization":0.1,"delay_s":0.03,"hold_s":0.033}'></textarea></label>
+          <label class="full">赛题/任务判据 task<textarea id="jsTask" rows="3" placeholder='{"checks":[{"type":"reach_and_hold","t_from":1,"target":1,"band_abs":0.05,"deadline_s":3,"hold_s":1}]}'></textarea></label>
+          <button class="small" id="applyJsonBtn">应用 JSON</button>
+        </div>
+      </details>
+      <div id="validateBox" class="msgs"></div>
+    </aside>
+
+    <div class="center">
+      <div class="panel">
+        <div class="panel-h">
+          <b>响应曲线</b>
+          <span class="legend" id="legendMain"></span>
+          <span class="spacer"></span>
+          <label class="chk"><input type="checkbox" id="showMeas"> 显示测量值(含噪声)</label>
+          <label class="chk"><input type="checkbox" id="keepGhost" checked> 保留上次曲线对比</label>
+        </div>
+        <canvas id="chartY" class="chart"></canvas>
+        <canvas id="chartU" class="chart small"></canvas>
+        <div id="innerChartBox" hidden><div class="small-text">串级内环：内环设定值（外环输出）与内环测量</div><canvas id="chartInner" class="chart small"></canvas></div>
+        <div class="srcnote" id="srcNote"></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="panel-h"><b>性能指标</b><small id="metricNote"></small></div><div id="metrics" class="metrics"></div></div>
+        <div class="panel"><div class="panel-h"><b>诊断与建议</b></div><div id="diag" class="diag"></div>
+          <div id="taskBox"></div></div>
+      </div>
+      <div class="panel" id="segPanel"><div class="panel-h"><b>分段指标</b><small>设定值变化 / 扰动 / 对象参数变化各自开窗</small></div><div class="table-wrap"><table id="segTable" class="table"></table></div></div>
+    </div>
+
+    <aside class="panel tune">
+      <div class="panel-h"><b>PID 参数</b><small id="loopLabel"></small></div>
+      <div class="loopsel" id="loopSel" hidden>
+        <div class="seg"><button data-loop="outer" class="on">外环</button><button data-loop="inner">内环</button></div>
+      </div>
+      <div id="gainBox"></div>
+      <div class="row">
+        <button class="primary" id="runBtn">▶ 运行仿真</button>
+        <label class="chk"><input type="checkbox" id="autoRun" checked> 改参自动运行</label>
+      </div>
+      <div class="row"><label class="inline">噪声种子 <input id="seed" type="number" value="0" style="width:70px"></label>
+        <button class="small ghost" id="resetGainsBtn">恢复参考初值</button></div>
+
+      <div class="panel-h sep"><b>自动整定</b><span id="jobState" class="badge muted">空闲</span></div>
+      <div class="form tight">
+        <label>优化目标<select id="objective"></select></label>
+        <label>评估预算（次）<input id="budget" type="number" value="80" min="5" max="2000"></label>
+        <label>时间上限（秒）<input id="timeLimit" type="number" value="120" min="5"></label>
+        <label>给算法的信息<select id="infoMode">
+          <option value="experiment">允许继电/阶跃辨识实验</option>
+          <option value="blackbox">黑箱：只做闭环实验</option>
+          <option value="model">白箱：可读取对象模型</option></select></label>
+        <label>工况<select id="robustLevel"><option value="nominal">标称</option><option value="robust">鲁棒（参数摄动多工况）</option></select></label>
+        <label>搜索随机种子<input id="searchSeed" type="number" value="0"></label>
+        <label class="full chk"><input type="checkbox" id="stopOnTarget"> 达到目标即停止（省预算）</label>
+      </div>
+      <details><summary>硬约束（必须满足）</summary><div class="form tight" id="consForm"></div></details>
+      <details><summary>目标（用于判定“达标”）</summary><div class="form tight" id="tgtForm"></div></details>
+      <div class="row">
+        <button class="primary" id="tuneBtn">⚙ 开始自动整定</button>
+        <button class="danger" id="cancelBtn" disabled>停止</button>
+      </div>
+      <div class="progress"><div id="progBar"></div></div>
+      <div id="progText" class="small-text"></div>
+      <canvas id="chartHist" class="chart tiny"></canvas>
+      <div id="tuneResult" class="tune-result"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 鲁棒性 ============ -->
+<section id="tab-robust" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>鲁棒性验证</b><small>用当前工作台的对象与参数；验证集合预先固定、不参与搜索</small><span class="spacer"></span><button class="primary" id="robustBtn">运行验证</button></div>
+    <div id="robustSummary"></div>
+    <div class="table-wrap"><table id="robustTable" class="table"></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><b>开环频率特性 L(jω) = C·P</b><small id="bodeNote"></small></div>
+    <canvas id="chartMag" class="chart"></canvas><canvas id="chartPh" class="chart small"></canvas>
+  </div>
+</section>
+
+<!-- ============ 辨识 ============ -->
+<section id="tab-ident" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>辨识实验（在当前对象上真实运行）</b><span class="spacer"></span>
+      <button class="primary" id="relayBtn">继电反馈实验</button><button id="stepBtn">开环阶跃实验</button></div>
+    <p class="desc">继电反馈（Åström–Hägglund）在闭环下让输出在设定值附近振荡，测极限增益 Ku 与周期 Pu，对积分/滞后对象也可用，是实物上最常用的自整定方法；开环阶跃用于稳定对象，拟合 FOPDT 或积分模型。不稳定对象（磁悬浮、倒立摆）的开环实验会越界中止——这是正确行为。</p>
+    <canvas id="chartId" class="chart"></canvas>
+    <div id="idResult"></div>
+  </div>
+</section>
+
+<!-- ============ CSV ============ -->
+<section id="tab-csv" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>历史数据分析（离线建议模式）</b><small>不会连接设备，也不会冒充在线闭环</small></div>
+    <div class="row wrap"><input type="file" id="csvFile" accept=".csv,.txt"><button class="small ghost" id="csvDemoBtn">生成示例数据（来自当前仿真）</button></div>
+    <textarea id="csvText" rows="6" placeholder="也可以直接粘贴 CSV 文本：第一行为表头，例如 time,setpoint,measurement,output"></textarea>
+    <div class="form" id="csvMap"></div>
+    <div class="row"><button class="primary" id="csvBtn">分析</button></div>
+  </div>
+  <div id="csvReport"></div>
+</section>
+
+<!-- ============ 设备 ============ -->
+<section id="tab-device" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>实物接入步骤</b><small>按顺序做，每一步通过再进行下一步（详见 docs/实物接入指南.md）</small></div>
+    <ol class="steps">
+      <li>烧录固件：<code>firmware/arduino</code>（UNO/ESP32）、<code>firmware/mspm0</code>（LP-MSPM0G3507）或 <code>firmware/stm32</code>（CubeIDE 工程），保持 <code>USE_SIM_PLANT=1</code>。</li>
+      <li>在“场景与赛题”载入模板 <b>HWSIM</b>（与固件内置对象相同），这里选“串口设备”连接，点“协议自检”。</li>
+      <li>做一次设备阶跃实验，勾选“叠加仿真曲线”：两条曲线应基本重合（验证串口、时序、写参数、读回）。</li>
+      <li>改 <code>USE_SIM_PLANT=0</code> 接真实对象，填好安全范围，先用保守参数做单次实验，再用小预算做设备在环整定。</li>
+    </ol>
+    <p class="desc">没有开发板时可选“主机版 C 固件”：运行的是将来烧进单片机的同一份 C 代码（firmware/common），对象为固件内置对象，用于预演整个流程。</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-h"><b>连接</b><span id="devBadge" class="badge muted">未连接</span></div>
+      <div class="form">
+        <label>类型<select id="devKind">
+          <option value="virtual">虚拟设备（Python 仿真，协议模拟）</option>
+          <option value="host_fw">主机版 C 固件·通用核心（配模板 HWSIM）</option>
+          <option value="host_stm32_speed">主机版 STM32 电机固件·速度环（配模板 MOT03）</option>
+          <option value="host_stm32_pos">主机版 STM32 电机固件·位置环（配模板 MOT04）</option>
+          <option value="serial">串口设备（真实硬件）</option></select></label>
+        <label>协议<select id="devProto"><option value="ptp1">PTP-1（本软件固件，支持 STOP 与读回）</option><option value="llm-pid-tuner">llm-pid-tuner 参考固件兼容（无 STOP）</option></select></label>
+        <label>串口<select id="devPort"></select></label>
+        <label>波特率<input id="devBaud" type="number" value="115200"></label>
+        <label>模拟/主机固件加速倍数<input id="devScale" type="number" value="50"></label>
+        <label class="full chk"><input type="checkbox" id="devConfirm"> 真实设备安全确认：执行器有硬件限位/急停，固件已做输出限幅，我在现场可随时断电</label>
+        <label class="full chk"><input type="checkbox" id="devNoStop"> 允许无 STOP 的协议（llm-pid-tuner 固件：主机无法让执行器停机）</label>
+      </div>
+      <div class="row"><button class="primary" id="devConnect">连接</button><button id="devDisconnect">断开</button><button class="ghost small" id="devRefresh">刷新串口</button>
+        <button id="devSelfTest">协议自检</button><button class="ghost small" id="devLogBtn">通信日志</button></div>
+      <div id="devSelf"></div>
+      <div class="form">
+        <label>监视数据格式<select id="monFmt"><option value="auto">自动（PTP-1 / llm-pid-tuner）</option><option value="numeric">通用数值行（自定义打印，如 a,b,c,d）</option></select></label>
+        <label>监视时长（秒）<input id="monSec" type="number" value="5"></label>
+        <label>测量列号（1 起）<input id="monY" type="number" placeholder="通用数值行用"></label>
+        <label>设定列号<input id="monSp" type="number"></label>
+        <label>输出列号<input id="monU" type="number"></label>
+        <label>打印周期（秒，可空）<input id="monPeriod" type="number" step="any" placeholder="空=用主机接收时间"></label>
+      </div>
+      <div class="row"><button id="devMonitor">只读监视（不发送任何命令）</button>
+        <button class="small ghost" id="monPresetJX">预设：江协套件原固件（9600，Target,Actual,Out,…）</button></div>
+      <p class="desc">只读监视用于已经在运行、你不想改动的设备：只解析它主动上报的数据（PTP-1 或 llm-pid-tuner 格式），结果可直接送到“数据分析 CSV”。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><b>安全与实验</b></div>
+      <div class="form">
+        <label>测量安全下限（越界即停）<input id="safeMin" type="number" value="-1e9"></label>
+        <label>测量安全上限<input id="safeMax" type="number" value="1e9"></label>
+        <label>设备整定预算（次实验）<input id="devBudget" type="number" value="12"></label>
+        <label>&nbsp;<button class="small ghost" id="safeFromCase">用模板安全范围填入</button></label>
+      </div>
+      <div class="row"><button class="primary" id="devTrialBtn">用当前参数做一次设备阶跃实验</button><button id="devTuneBtn">设备在环自动整定</button></div>
+      <div class="form">
+        <label>开环辨识：初始输出<input id="idU0" type="number" value="0"></label>
+        <label>阶跃后输出<input id="idU1" type="number" placeholder="默认量程 30%"></label>
+      </div>
+      <div class="row"><button id="devIdentBtn">设备开环阶跃辨识（停闭环、手动输出）</button></div>
+      <div class="autopilot">
+        <div class="panel-h"><b>一键全自动整定（不需要模板）</b><small>适用于任何 PTP-1 设备：电机、温控、风扇、液位…</small></div>
+        <div class="form">
+          <label>执行器输出下限<input id="apLo" type="number" placeholder="如 -100 或 0"></label>
+          <label>执行器输出上限<input id="apHi" type="number" placeholder="如 100"></label>
+          <label>目标值（可空=自动选安全幅度）<input id="apTarget" type="number" step="any"></label>
+          <label>控制结构<select id="apMode"><option value="">自动（自衡对象 PI，积分对象 PID）</option><option>PI</option><option>PID</option><option>PD</option><option>P</option></select></label>
+          <label>整定目标<select id="apObj"><option value="smooth">平稳优先（输出平滑、少超调）</option><option value="balanced">均衡</option><option value="fast">快速响应</option><option value="no_overshoot">无超调</option></select></label>
+          <label>在环实验次数（可空=自动）<input id="apBudget" type="number" placeholder="PI 12 / PID 18"></label>
+          <label>开环最长时长 s<input id="apMaxOl" type="number" value="60"></label>
+        </div>
+        <div class="row"><button class="primary" id="apBtn">一键全自动整定</button><button class="ghost" id="apCancel" disabled>取消</button></div>
+        <p class="desc">只需填输出范围和上面的测量安全范围。流程：静止观测（控制周期、噪声、量化）→ 自适应开环阶跃（稳定或接近安全边界即停）→ 辨识 FOPDT/积分模型 →
+          自动生成实验配置并用模型挑选保守初值 → 设备在环整定 → 复测验证 → 写入最终参数并读回核对。全程测量越界立即 STOP。</p>
+        <div id="apOut"></div>
+      </div>
+      <p class="desc">实验动作取自工作台：初值 → step_time 时切换到目标 → 记录到实验时长 → STOP。写参数后必须收到 ACK，并用 GET 读回一致才继续；ACK 超时、读回不一致、数据超时（断连）、早于 RUN 的旧帧、测量越界都会停止并记为中止。真实设备必须填写有限的安全范围。设备整定只在初值的 1/4~4 倍范围内搜索。</p>
+      <div id="devResult"></div>
+    </div>
+  </div>
+  <div class="panel" id="devLogPanel" hidden><div class="panel-h"><b>通信日志</b><small>最近 200 条收发（不含遥测帧）</small></div><pre class="code tall" id="devLog"></pre></div>
+  <div class="panel"><div class="panel-h"><b>协议 PTP-1</b></div><pre class="code">主机→设备  HELLO | PID &lt;seq&gt; &lt;kp&gt; &lt;ki&gt; &lt;kd&gt; | SP &lt;seq&gt; &lt;value&gt; | RUN &lt;seq&gt; | STOP &lt;seq&gt; | GET &lt;seq&gt;
+设备→主机  INFO PTP-1 &lt;名称&gt; CAP=PID,SP,RUN,STOP,GET DT_MS=&lt;周期&gt; REPORT_EVERY=&lt;N&gt;
+           ACK &lt;seq&gt; &lt;命令&gt; &lt;设备毫秒&gt;   ERR &lt;seq&gt; &lt;原因&gt;   PIDV &lt;seq&gt; &lt;kp&gt; &lt;ki&gt; &lt;kd&gt; &lt;设定值&gt; &lt;运行&gt;
+           D &lt;帧序号&gt; &lt;设备毫秒&gt; &lt;设定值&gt; &lt;测量值&gt; &lt;输出&gt;     （每 N 个控制周期一帧）</pre></div>
+</section>
+
+<!-- ============ 代码 ============ -->
+<section id="tab-code" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>代码导出（使用工作台当前参数与约定）</b><span class="spacer"></span>
+      <select id="codeKind"><option value="c">C（STM32/通用单片机）</option><option value="arduino">Arduino（含 PTP-1 协议）</option><option value="python">Python</option><option value="matlab">MATLAB/Simulink</option><option value="jiangxie">课程代码写法（江协套件，含旋钮位置）</option></select>
+      <button id="copyCode" class="small">复制</button></div>
+    <pre id="codeOut" class="code tall"></pre>
+  </div>
+  <div class="panel"><div class="panel-h"><b>增益形式换算</b><small>不同固件/PLC 的参数含义不同，必须换算后再填</small></div><div id="formsOut"></div></div>
+</section>
+
+<!-- ============ 记录 ============ -->
+<section id="tab-records" class="tab">
+  <div class="panel">
+    <div class="panel-h"><b>实验记录</b><span class="spacer"></span>
+      <select id="recKind"><option value="">全部类型</option><option value="trial">仿真实验</option><option value="autotune">自动整定</option><option value="robustness">鲁棒性</option><option value="device_trial">设备实验</option><option value="csv_analysis">CSV 分析</option></select>
+      <button class="small" id="recRefresh">刷新</button><button class="small primary" id="recCompare">对比所选</button></div>
+    <div class="table-wrap"><table id="recTable" class="table"></table></div>
+  </div>
+  <div class="panel" id="cmpPanel" hidden><div class="panel-h"><b>对比</b><small id="cmpNote"></small></div>
+    <canvas id="chartCmp" class="chart"></canvas><div class="table-wrap"><table id="cmpTable" class="table"></table></div></div>
+  <div class="panel" id="recDetail" hidden></div>
+</section>
+
+<!-- ============ AI ============ -->
+<section id="tab-ai" class="tab">
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-h"><b>让 Claude Code / Codex 参与调参（推荐，无需 API Key）</b></div>
+      <p class="desc">在本项目目录打开 Claude Code 或 Codex，把下面这段话发给它即可。助手通过本地命令读取实验、提交候选；每个候选都由本地程序校验（有限值、非负、锁定、结构、范围）后才运行。</p>
+      <pre class="code" id="aiPrompt"></pre>
+      <button class="small" id="copyPrompt">复制提示词</button>
+      <h4>常用命令</h4>
+      <pre class="code">python pidtune_cli.py templates
+python pidtune_cli.py trial --template C17B --gains 0.2,0,0.17
+python pidtune_cli.py diagnose --id &lt;实验编号&gt;
+python pidtune_cli.py propose --template C17B --kp 0.25 --kd 0.2 --reason "增加阻尼"
+python pidtune_cli.py autotune --template C17B --budget 60 --objective task
+python pidtune_cli.py robustness --template C17B --gains 0.2,0,0.17
+python pidtune_cli.py benchmark-acceptance</pre>
+      <h4>MCP（Claude Code）</h4>
+      <pre class="code" id="mcpSnippet"></pre>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><b>应用内模型 API（可选，未验证）</b></div>
+      <div class="form">
+        <label>提供方<select id="aiProvider"><option value="">未配置</option><option value="anthropic">Anthropic Messages API</option><option value="openai_compatible">OpenAI 兼容接口</option></select></label>
+        <label>Base URL<input id="aiBase" placeholder="留空用默认；OpenAI 兼容需填 https://…/v1"></label>
+        <label>模型名<input id="aiModel" placeholder="例如 claude-sonnet-5-5"></label>
+        <label>API Key<input id="aiKey" type="password" placeholder="只保存在本机 data/settings.json"></label>
+      </div>
+      <div class="row"><button id="aiSave">保存</button><button class="ghost" id="aiClear">清除密钥</button><span id="aiState" class="small-text"></span></div>
+      <div class="row"><button class="primary" id="aiSuggest">请 AI 建议下一组参数</button></div>
+      <div id="aiOut"></div>
+      <p class="desc">注意：订阅 Claude Code/Codex 不等于有免费 API；CLI 名称不是 API 地址。AI 只在实验轮次之间给建议，实时控制和保护在本地/设备端执行；AI 返回 done 只是建议，最终由本地验收判定。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section id="tab-about" class="tab">
+  <div class="panel"><div class="panel-h"><b>已支持 / 仅仿真 / 未实现</b></div><div class="table-wrap"><table id="supportTable" class="table"></table></div></div>
+  <div class="panel"><div class="panel-h"><b>控制约定（所有页面、导出与接口一致）</b></div>
+<pre class="code">e[k]  = r[k] − y_measured[k]
+u_raw = bias + direction·( Kp·(b·r − y) + Ki·I[k] − Kd·D[k] )
+I[k]  = I[k−1] + e[k]·dt                （条件积分抗饱和：输出饱和且积分继续推向饱和方向时冻结）
+D[k]  = 一阶滤波后的 dy/dt（测量侧，无设定值冲击）；可切换为误差侧
+u     = clamp( rate_limit(u_raw), u_min, u_max )
+Kp/Ki/Kd 为非负幅值，方向只由 direction(+1/−1) 表示；dt 是固定采样周期。
+其他固件形式（Kc/Ti/Td、预乘采样周期、增量式、Simulink P/I/D/N）请在“代码导出 → 增益形式换算”查看。</pre>
+  <p class="desc">指标：IAE=Σ|e|·dt；归一化平均绝对误差=mean|e|/|阶跃幅值|；超调按阶跃方向；调节时间=进入误差带并持续不少于最短保持时间，从未进入或观察不足时为“未观察到”（不是 0）；末段=有效窗口最后 10% 样本；多段目标与扰动单独开窗。仿真评分使用模拟真值，控制器只看到含噪声的测量值；真实设备只能依据实测数据。</p>
+  <p class="desc">数据来源标识：<span class="badge">仿真</span> 合成数据；<span class="badge warn">虚拟设备</span> 协议模拟（仍是仿真数据）；<span class="badge ok">串口设备</span> 真实硬件；<span class="badge muted">CSV 离线</span> 历史数据分析。</p>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+<script src="chart.js?v=1.1.0"></script>
+<script src="app.js?v=1.6.0"></script>
+</body>
+</html>

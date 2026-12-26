@@ -1,0 +1,848 @@
+{
+ "date": "2026-10-24 00:52:25",
+ "budget_per_case": 60,
+ "weak_initial": [
+  0.2,
+  0.0,
+  0.0
+ ],
+ "objective": "balanced（默认）",
+ "evaluator": "vendor_benchmark/benchmark_runner.py（资料包独立评测器只读副本）",
+ "integrity": {
+  "benchmark_runner.py": {
+   "vendor_sha256": "45b7d7236bdf257e025d053e41b11c28fe0d2d70786e19b26137d585f924076f",
+   "matches_recorded": true,
+   "matches_package_original": true
+  },
+  "cases.json": {
+   "vendor_sha256": "a730361e46ead2371431128018de05d63efb42f477be4f0ddd569934aca6a163",
+   "matches_recorded": true,
+   "matches_package_original": true
+  },
+  "test_benchmarks.py": {
+   "vendor_sha256": "f95da896ce050efbf88f2ae4eeb978498f327e9ee52735d3f8766b7e30a76cbb",
+   "matches_recorded": true,
+   "matches_package_original": true
+  },
+  "expected_diagnostics.json": {
+   "vendor_sha256": "080f77d2f919005d12cca0f2b00870320b080b2298e811f83b1b78c01eb6b313",
+   "matches_recorded": true,
+   "matches_package_original": true
+  }
+ },
+ "vendor_unittest": {
+  "returncode": 0,
+  "summary": "OK"
+ },
+ "cases": [
+  {
+   "case": "T01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.52,
+   "weak_nmae_independent": 0.8544665503567024,
+   "model_info_used": [
+    "继电反馈实验：Ku=391.9, Pu=0.1333 s",
+    "开环阶跃实验拟合 FOPDT：K=0.9997, τ=11.96, θ=0.0449（拟合度 100%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    26.26424717863321,
+    15.29720296148253,
+    0.0004663197952771484
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.029432219822447352,
+   "overshoot": 0.00014159764798282737,
+   "settling_time_s": 5.3,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9655548601520321,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.023761122203724717,
+     "overshoot": 0.0,
+     "settling_time_s": 4.35
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.03520458245854574,
+     "overshoot": 0.0018906317515696713,
+     "settling_time_s": 6.25
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.035427688451660645,
+     "overshoot": 0.0008672059653584974,
+     "settling_time_s": 6.4
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.025181523240980778,
+     "overshoot": 0.0,
+     "settling_time_s": 4.45
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.030122084958873065,
+     "overshoot": 0.0033739765953948453,
+     "settling_time_s": 5.25
+    }
+   ]
+  },
+  {
+   "case": "T02",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 2.35,
+   "weak_nmae_independent": 0.8473681336732465,
+   "model_info_used": [
+    "继电反馈实验：Ku=6.891, Pu=7.55 s",
+    "开环阶跃实验拟合 FOPDT：K=1, τ=10.03, θ=1.972（拟合度 100%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    2.619147587222426,
+    0.2794385780336645,
+    0.000207979222295362
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.03699341129497002,
+   "overshoot": 0.024281175425400647,
+   "settling_time_s": 9.85,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9563431644111896,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.03825428122403527,
+     "overshoot": 0.06363518969830206,
+     "settling_time_s": 21.95
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.04125434368470687,
+     "overshoot": 0.03169328029522722,
+     "settling_time_s": 16.3
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.04126151878803953,
+     "overshoot": 0.0,
+     "settling_time_s": 10.25
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.036213867345390276,
+     "overshoot": 0.08217778476989435,
+     "settling_time_s": 17.1
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.03710843010581919,
+     "overshoot": 0.0291057432035442,
+     "settling_time_s": 10.3
+    }
+   ]
+  },
+  {
+   "case": "M01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.14,
+   "weak_nmae_independent": 0.8445140302104205,
+   "model_info_used": [
+    "继电反馈实验：Ku=130.2, Pu=0.01167 s",
+    "开环阶跃实验拟合 FOPDT：K=0.9997, τ=0.3972, θ=0.003671（拟合度 99%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    26.33744559439423,
+    511.35025616640127,
+    3.700556914625684e-05
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.01582393479696268,
+   "overshoot": 0.0,
+   "settling_time_s": 0.17500000000000004,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9812626738800065,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.012807529894846544,
+     "overshoot": 0.0,
+     "settling_time_s": 0.1399999999999999
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.018863779178250915,
+     "overshoot": 0.0008616059945334431,
+     "settling_time_s": 0.20999999999999996
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.01896481189159841,
+     "overshoot": 0.00048126227895139984,
+     "settling_time_s": 0.21500000000000008
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.013628119474252796,
+     "overshoot": 0.0,
+     "settling_time_s": 0.1499999999999999
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.017706068974057666,
+     "overshoot": 0.007290264058187557,
+     "settling_time_s": 0.17500000000000004
+    }
+   ]
+  },
+  {
+   "case": "M02",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.47,
+   "weak_nmae_independent": 1.0079116582686913,
+   "model_info_used": [
+    "继电反馈实验：Ku=130.3, Pu=0.01333 s",
+    "开环阶跃实验拟合 FOPDT：K=1, τ=0.4025, θ=0（拟合度 100%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    27.261980397890117,
+    496.9487660248191,
+    5.373248022132931e-05
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.011397147299266708,
+   "overshoot": 0.0,
+   "settling_time_s": 0.17500000000000004,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9886923152383774,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.009242572369183752,
+     "overshoot": 0.0,
+     "settling_time_s": 0.1399999999999999
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.013555523740666577,
+     "overshoot": 0.00023982448100134945,
+     "settling_time_s": 0.20999999999999996
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.0136481216975934,
+     "overshoot": 4.5452843883353466e-05,
+     "settling_time_s": 0.21500000000000008
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.0098164029921748,
+     "overshoot": 0.0,
+     "settling_time_s": 0.1499999999999999
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.013354068354874188,
+     "overshoot": 0.007476782782196878,
+     "settling_time_s": 0.17500000000000004
+    }
+   ]
+  },
+  {
+   "case": "P01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.27,
+   "weak_nmae_independent": 0.4291861913128287,
+   "model_info_used": [
+    "继电反馈实验：Ku=281, Pu=0.37 s"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    87.68775431754482,
+    232.18808433037606,
+    17.09763681598227
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.05998357935875828,
+   "overshoot": 0.07235338207731656,
+   "settling_time_s": 1.815,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.8602387947867667,
+   "variants": [
+    {
+     "change": "mass×0.8",
+     "status": "completed",
+     "nmae": 0.05539856180771006,
+     "overshoot": 0.07721993180048137,
+     "settling_time_s": 1.79
+    },
+    {
+     "change": "mass×1.2",
+     "status": "completed",
+     "nmae": 0.06605238829402824,
+     "overshoot": 0.10626196681140865,
+     "settling_time_s": 1.9049999999999998
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.06541435837035861,
+     "overshoot": 0.08139682787769376,
+     "settling_time_s": 1.8849999999999998
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.056284525060828684,
+     "overshoot": 0.07626045337775955,
+     "settling_time_s": 1.7850000000000001
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.06391830264757749,
+     "overshoot": 0.12191095541039432,
+     "settling_time_s": 1.955
+    }
+   ]
+  },
+  {
+   "case": "P02",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.55,
+   "weak_nmae_independent": 0.7393794002930884,
+   "model_info_used": [
+    "继电反馈实验：Ku=422.6, Pu=0.2983 s"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    73.9684015044624,
+    197.30964630930063,
+    16.764725101660154
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.050068756335401234,
+   "overshoot": 0.09179348002135046,
+   "settling_time_s": 1.935,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9322827274934167,
+   "variants": [
+    {
+     "change": "mass×0.8",
+     "status": "completed",
+     "nmae": 0.046300729896893426,
+     "overshoot": 0.09631424217875995,
+     "settling_time_s": 1.895
+    },
+    {
+     "change": "mass×1.2",
+     "status": "completed",
+     "nmae": 0.05375074375148904,
+     "overshoot": 0.09354187512366607,
+     "settling_time_s": 1.9700000000000002
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.05399014572007844,
+     "overshoot": 0.08821120484920408,
+     "settling_time_s": 1.9900000000000002
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.047080965767051064,
+     "overshoot": 0.09560253354572268,
+     "settling_time_s": 1.8900000000000001
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.052670529090423426,
+     "overshoot": 0.12609179283540617,
+     "settling_time_s": 2.125
+    }
+   ]
+  },
+  {
+   "case": "L01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.85,
+   "weak_nmae_independent": 0.5881549865922894,
+   "model_info_used": [
+    "继电反馈实验：Ku=169.5, Pu=0.04 s"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    12.924331378723934,
+    11.274845457757046,
+    0.0025348865507776267
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.006995063100574541,
+   "overshoot": 0.0,
+   "settling_time_s": 0.55,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9881067690319125,
+   "variants": [
+    {
+     "change": "area×0.8",
+     "status": "completed",
+     "nmae": 0.0057499951504950495,
+     "overshoot": 0.0,
+     "settling_time_s": 0.44999999999999996
+    },
+    {
+     "change": "area×1.2",
+     "status": "completed",
+     "nmae": 0.00829309340014695,
+     "overshoot": 0.0,
+     "settling_time_s": 0.6599999999999999
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.008431251765071073,
+     "overshoot": 0.0,
+     "settling_time_s": 0.6799999999999999
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.0060060743170746505,
+     "overshoot": 0.0,
+     "settling_time_s": 0.47
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.00822983389547738,
+     "overshoot": 0.006128783800624649,
+     "settling_time_s": 0.55
+    }
+   ]
+  },
+  {
+   "case": "F01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.42,
+   "weak_nmae_independent": 0.8412958981034019,
+   "model_info_used": [
+    "继电反馈实验：Ku=35.59, Pu=0.17 s",
+    "开环阶跃实验拟合 FOPDT：K=0.9687, τ=0.8001, θ=0.02364（拟合度 87%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    0.8931842232339,
+    1.4149369682113462,
+    3.719268986671786e-05
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.05228143895138547,
+   "overshoot": 0.007312367456925095,
+   "settling_time_s": 2.27,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.937856063402606,
+   "seeds": {
+    "0": {
+     "status": "completed",
+     "nmae": 0.05228143895138547,
+     "overshoot": 0.007312367456925095
+    },
+    "17": {
+     "status": "completed",
+     "nmae": 0.05251145894472076,
+     "overshoot": 0.00824209968146139
+    },
+    "42": {
+     "status": "completed",
+     "nmae": 0.05332810663532754,
+     "overshoot": 0.007961195956277534
+    }
+   },
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.050807134237890364,
+     "overshoot": 0.003789242445948693,
+     "settling_time_s": 2.77
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.05732640788439824,
+     "overshoot": 0.024172795655549084,
+     "settling_time_s": 3.8200000000000003
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.06055897598669355,
+     "overshoot": 0.004168582542185106,
+     "settling_time_s": 2.69
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.046175171455109805,
+     "overshoot": 0.009161803544818214,
+     "settling_time_s": 1.9700000000000002
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.052880162629812266,
+     "overshoot": 0.010462950194454201,
+     "settling_time_s": 2.35
+    }
+   ]
+  },
+  {
+   "case": "R01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.65,
+   "weak_nmae_independent": 0.8433036536055106,
+   "model_info_used": [
+    "继电反馈实验：Ku=192.8, Pu=0.02 s",
+    "开环阶跃实验拟合 FOPDT：K=-1, τ=1.005, θ=0（拟合度 100%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    23.877784740433402,
+    169.4282404615033,
+    5.7850409820837385e-05
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.014036195291170037,
+   "overshoot": 0.0005851559516414362,
+   "settling_time_s": 0.43999999999999995,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9833557044000001,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.01136354968557881,
+     "overshoot": 0.0,
+     "settling_time_s": 0.3600000000000001
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.016763502469659606,
+     "overshoot": 0.0029893323472773847,
+     "settling_time_s": 0.52
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.016892446527425952,
+     "overshoot": 0.0009387606915138846,
+     "settling_time_s": 0.54
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.012056273351561021,
+     "overshoot": 0.0,
+     "settling_time_s": 0.3799999999999999
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.015349555292562506,
+     "overshoot": 0.005951482278457654,
+     "settling_time_s": 0.42999999999999994
+    }
+   ]
+  },
+  {
+   "case": "S01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 3.53,
+   "weak_nmae_independent": 0.8344464832833203,
+   "model_info_used": [
+    "继电反馈实验：Ku=42.12, Pu=0.485 s"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    27.873932115313536,
+    20.23035950508859,
+    3.671487667505658
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.015918007107438528,
+   "overshoot": 0.0,
+   "settling_time_s": 0.565,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9809238729788812,
+   "variants": [
+    {
+     "change": "wn×1.25",
+     "status": "completed",
+     "nmae": 0.01416463934120152,
+     "overshoot": 0.007364825584749379,
+     "settling_time_s": 0.585
+    },
+    {
+     "change": "wn×0.833",
+     "status": "completed",
+     "nmae": 0.01966365697904897,
+     "overshoot": 0.03440946198172634,
+     "settling_time_s": 0.7949999999999999
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.017879243143853255,
+     "overshoot": 0.0,
+     "settling_time_s": 0.5800000000000001
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.015365003595996185,
+     "overshoot": 0.004822865504968021,
+     "settling_time_s": 0.5700000000000001
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.016881495833572596,
+     "overshoot": 0.004047899770748931,
+     "settling_time_s": 0.5549999999999999
+    }
+   ]
+  },
+  {
+   "case": "N01",
+   "conclusion": "BUDGET_EXHAUSTED",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 2.18,
+   "weak_nmae_independent": 0.8381730134485614,
+   "model_info_used": [
+    "继电反馈实验：Ku=5.106, Pu=0.31 s",
+    "开环阶跃实验拟合 FOPDT：K=0.9962, τ=0.3039, θ=0.07864（拟合度 98%）"
+   ],
+   "model_infeasible_evidence": null,
+   "best_gains": [
+    1.435629382584324,
+    4.846248997097512,
+    4.040297150313949e-05
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.019249434053508728,
+   "overshoot": 0.001993750003845829,
+   "settling_time_s": 0.44999999999999996,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.9770340565197759,
+   "seeds": {
+    "0": {
+     "status": "completed",
+     "nmae": 0.019249434053508728,
+     "overshoot": 0.001993750003845829
+    },
+    "17": {
+     "status": "completed",
+     "nmae": 0.019311961121514457,
+     "overshoot": 0.0018075597005309252
+    },
+    "42": {
+     "status": "completed",
+     "nmae": 0.019372487052706173,
+     "overshoot": 0.002019709751635679
+    }
+   },
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.019187607243393575,
+     "overshoot": 0.0015891211592091725,
+     "settling_time_s": 0.8600000000000001
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.022681392813038166,
+     "overshoot": 0.036706337873375405,
+     "settling_time_s": 1.0099999999999998
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.02244555380753523,
+     "overshoot": 0.0013780543834720493,
+     "settling_time_s": 0.625
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.017443035360241745,
+     "overshoot": 0.018563738559175924,
+     "settling_time_s": 0.3400000000000001
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.020258962328062093,
+     "overshoot": 0.005422679101550365,
+     "settling_time_s": 0.45999999999999996
+    }
+   ]
+  },
+  {
+   "case": "V01",
+   "conclusion": "MODEL_INFEASIBLE",
+   "stop_reason": "budget_exhausted",
+   "evaluations": 60,
+   "simulations": 62,
+   "elapsed_s": 1.23,
+   "weak_nmae_independent": 0.8460228093186409,
+   "model_info_used": [
+    "已知模型稳态可达性检查（执行器上限 × 对象稳态增益）",
+    "开环阶跃实验拟合 FOPDT：K=1, τ=1.005, θ=0（拟合度 100%）"
+   ],
+   "model_infeasible_evidence": {
+    "reachable_steady_state_range": [
+     0.0,
+     0.4
+    ],
+    "unreachable_setpoints": [
+     1.0
+    ],
+    "output_limits": [
+     0,
+     0.4
+    ],
+    "evidence": "已知模型在输出范围 [0, 0.4] 内的稳态可达区间为 [0, 0.4]，目标 [1.0] 超出该区间"
+   },
+   "best_gains": [
+    0.6748249892027667,
+    0.7450952980052341,
+    5.57016245560064e-06
+   ],
+   "independent_status": "completed",
+   "best_nmae_independent": 0.6365451472019993,
+   "overshoot": 0.0,
+   "settling_time_s": null,
+   "outputs_within_limits": true,
+   "states_within_limits": true,
+   "relative_improvement": 0.24760285397665355,
+   "variants": [
+    {
+     "change": "tau×0.8",
+     "status": "completed",
+     "nmae": 0.6292730748105873,
+     "overshoot": 0.0,
+     "settling_time_s": null
+    },
+    {
+     "change": "tau×1.2",
+     "status": "completed",
+     "nmae": 0.6438138568896783,
+     "overshoot": 0.0,
+     "settling_time_s": null
+    },
+    {
+     "change": "gain×0.85",
+     "status": "completed",
+     "nmae": 0.6910633751216995,
+     "overshoot": 0.0,
+     "settling_time_s": null
+    },
+    {
+     "change": "gain×1.15",
+     "status": "completed",
+     "nmae": 0.5843616889033211,
+     "overshoot": 0.0,
+     "settling_time_s": null
+    },
+    {
+     "change": "噪声标准差×2+0.005（种子17）",
+     "status": "completed",
+     "nmae": 0.6364616641931305,
+     "overshoot": 0.0,
+     "settling_time_s": null
+    }
+   ]
+  }
+ ],
+ "gates": {
+  "B1_vendor_tests_pass": true,
+  "B1_evaluator_unchanged": true,
+  "B2_median_relative_iae_improvement_T01_M01_P01": 0.9655548601520321,
+  "B2_pass": true,
+  "B3_V01_reports_MODEL_INFEASIBLE": true,
+  "B4_variants_completed": "60/60",
+  "B4_noise_seed_runs_completed": true
+ },
+ "total_elapsed_s": 22.5
+}

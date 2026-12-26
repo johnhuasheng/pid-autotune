@@ -1,0 +1,3 @@
+Load "C:\\Users\\HJK\\Desktop\\vibe coding作品\\自动调节pid\\PID-AutoTune\\firmware\\jiangxie_f103_ptp1\\Objects\\Project.axf" 
+Erase Done.Programming Done.Verify OK.Application running ...
+Flash Load finished at 23:32:56

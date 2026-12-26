@@ -1,0 +1,169 @@
+{
+ "kind": "device_trial",
+ "source": "serial_device",
+ "project_id": "jiangxie-kit",
+ "template_id": "JX-FW",
+ "case_name": "江协套件·PTP-1 固件实物定速",
+ "case": {
+  "direction": 1,
+  "minimum_hold_s": 0.5,
+  "settling_band_fraction": 0.02,
+  "derivative_filter_tau_s": 0.0,
+  "state_limits": [
+   -200,
+   200
+  ],
+  "real_data": false,
+  "category": "teaching",
+  "status": "仅仿真模板（已实现，未经实物验证）",
+  "id": "JX-FW",
+  "name": "江协套件·PTP-1 固件实物定速",
+  "domain": "自学·江协 PID 套件",
+  "scenario_ids": [
+   "SC014"
+  ],
+  "dt": 0.04,
+  "duration_s": 4.0,
+  "step_time": 0.5,
+  "initial_y": 0.0,
+  "target": 50.0,
+  "output_limits": [
+   -100,
+   100
+  ],
+  "baseline_gains": [
+   0.43,
+   5.5,
+   0.0
+  ],
+  "plant": {
+   "kind": "first_order",
+   "gain": 2.1,
+   "tau": 0.062,
+   "deadband": 5.5
+  },
+  "sensor": {
+   "quantization": 1.0
+  },
+  "controller": {
+   "anti_windup": "conditional",
+   "derivative_on": "measurement",
+   "mode": "PI"
+  },
+  "kit": {
+   "name": "江协 PID 套件",
+   "T": 0.04,
+   "knob_full_scale": 2.0,
+   "project_root": "自学pid/我的工程",
+   "lesson": "02",
+   "project": "2-PID基础-位置式与增量式/02-位置式PID定速控制"
+  },
+  "units": {
+   "y": "编码器计数/40ms",
+   "u": "PWM %",
+   "t": "s"
+  },
+  "description": "复现你的课程 02（2-PID基础-位置式与增量式/02-位置式PID定速控制）。Out=Kp·e+Ki·ΣE+Kd·Δe，输出限幅 ±100。对象参数：增益 2.1 计数/(40ms·%)、死区 5.5% 由 12V 供电下 COM7 只读数据与 OLED 读数的 5 个稳态点拟合（与课程 11 的输出偏移 6 吻合；仅用 ST-Link 3.3V 供电时转速会低很多）；时间常数 0.062s 由 2026-10-23 实物开环阶跃（0→30% PWM，稳态 51.2 计数/40ms，验证拟合度 98%）测得，换负载/电源后请重新辨识。增益按本软件并联连续形式填写，原工程写法见工作台“原工程写法”一行与代码导出。",
+  "settling_band_abs": 2.0
+ },
+ "gains": [
+  0.4439,
+  7.154,
+  0.0
+ ],
+ "inner_gains": null,
+ "seed": null,
+ "status": "completed",
+ "result": {
+  "status": "completed",
+  "stop_reason": null,
+  "gains": [
+   0.4439,
+   7.154,
+   0.0
+  ],
+  "source": "serial_device",
+  "protocol": "ptp1",
+  "frames": 101,
+  "frames_rejected": 0,
+  "write_confirmation": {
+   "ack": "ACK 30 PID 628098",
+   "readback_verified": true,
+   "readback": {
+    "kp": 0.4439,
+    "ki": 7.154,
+    "kd": 0.0,
+    "setpoint": 50.0,
+    "running": false
+   }
+  },
+  "metrics": {
+   "valid": true,
+   "iae": 5.600000000000005,
+   "normalized_mean_abs_error": 0.03218390804597701,
+   "rmse": 5.969269964413234,
+   "overshoot_fraction": 0.02,
+   "tail_mean_error": 0.0,
+   "tail_mean_abs_error": 0.25,
+   "settling_time_s": 0.31999999999999995,
+   "settling_band_abs": 2.0,
+   "observed_window_s": 3.480000000000003,
+   "settling_is_finite_observation_only": true,
+   "saturation_fraction": 0.0,
+   "output_total_variation": 67.95012000000003,
+   "evaluation_signal": "plant_y_true (simulation-only ground truth)",
+   "itae": 2.704000000000002,
+   "ise": 124.00000000000011,
+   "mean_abs_output": 29.25948275862069,
+   "oscillation_crossings": 0,
+   "normalization": {
+    "amplitude": 50.0,
+    "window_s": 3.480000000000003,
+    "band_abs": 2.0
+   },
+   "segments": [
+    {
+     "type": "setpoint",
+     "t_start": 0.56,
+     "t_end": 4.04,
+     "iae": 5.600000000000005,
+     "samples": 87,
+     "from": 0.0,
+     "to": 50.0,
+     "amplitude": 50.0,
+     "overshoot_fraction": 0.02,
+     "settling_time_s": 0.31999999999999995,
+     "band_abs": 2.0,
+     "rise_time_s": 0.040000000000000036,
+     "peak_time_s": 0.6399999999999999,
+     "tail_mean_abs_error": 0.25,
+     "tail_mean_error": 0.0
+    }
+   ],
+   "rise_time_s": 0.040000000000000036,
+   "peak_time_s": 0.6399999999999999
+  },
+  "evaluation_signal": "设备回报的测量值（含噪声，非真值）",
+  "device_info": "INFO PTP-1 jiangxie-f103-speed CAP=PID,SP,RUN,STOP,GET,OUT DT_MS=40 REPORT_EVERY=1"
+ },
+ "diagnosis": [
+  {
+   "level": "ok",
+   "code": "GOOD",
+   "text": "响应在当前指标口径下表现良好。",
+   "suggestion": "可做鲁棒性验证（参数变化/噪声种子）后再用于实物。"
+  }
+ ],
+ "task_report": null,
+ "task_summary": null,
+ "note": null,
+ "data_origin": "serial_device",
+ "id": "E20261023-234511-8f56",
+ "created": "2026-10-23 23:45:11",
+ "software_version": "1.0.0",
+ "algorithm_version": "hybrid-search-1.0",
+ "schema_version": "1.0",
+ "config_id": "435222e18a7c",
+ "has_trace": true,
+ "samples": 101
+}

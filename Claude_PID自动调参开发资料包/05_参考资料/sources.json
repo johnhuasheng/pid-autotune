@@ -1,0 +1,89 @@
+{
+  "checked_date": "2026-10-20",
+  "references": [
+    {
+      "type": "原项目",
+      "title": "LLM-PID-Tuner",
+      "url": "https://github.com/KINGSTON-115/llm-pid-tuner",
+      "use": "学习实验循环、串口与仿真分层；实际源码与版本需重新检查。"
+    },
+    {
+      "type": "许可证",
+      "title": "原项目 dev LICENSE",
+      "url": "https://github.com/KINGSTON-115/llm-pid-tuner/blob/dev/LICENSE",
+      "use": "2026-10-20 核对当前 dev 为 MIT；复制具体版本须保留其版权与许可，依赖/其他项目另查。"
+    },
+    {
+      "type": "官方控制文档",
+      "title": "MathWorks：执行器约束下 PID 调参",
+      "url": "https://www.mathworks.com/help/sldo/ug/pid-tuning-with-actuator-constraints.html",
+      "use": "响应指标和执行器约束应共同参与优化。"
+    },
+    {
+      "type": "官方控制文档",
+      "title": "MathWorks：从实测对象数据调 PID",
+      "url": "https://www.mathworks.com/help/control/ug/tune-pid-controller-from-measured-plant-data-in-live-editor-2.html",
+      "use": "已知输入、测量输出、模型辨识及调参；工具箱许可与版本另核对。"
+    },
+    {
+      "type": "官方控制文档",
+      "title": "PX4 控制架构",
+      "url": "https://docs.px4.io/main/en/flight_stack/controller_diagrams",
+      "use": "多层 P/PID、积分限制、微分滤波与输出约束；不能套用单环仿真宣称飞控已适配。"
+    },
+    {
+      "type": "赛事技术资料",
+      "title": "RoboMaster PID 控制深透析",
+      "url": "https://www.robomaster.com/zh-CN/resource/pages/activities/1017",
+      "use": "串级先调内环、给定与反馈数据的观测。"
+    },
+    {
+      "type": "参赛工程",
+      "title": "智能汽车完全模型组",
+      "url": "https://github.com/coollingomg/The-18th-Smart-Car-Competition-complete-model-group",
+      "use": "速度环、上位机改参，也有串级调试未成功的记录；不当作现成可靠驱动。"
+    },
+    {
+      "type": "参赛工程",
+      "title": "ROBOCON MR2",
+      "url": "https://github.com/XuLei0314/Robocon-MR2",
+      "use": "位置与双闭环工程参考，许可证、硬件版本和适配性需另查。"
+    },
+    {
+      "type": "参赛工程",
+      "title": "工创物流搬运小车",
+      "url": "https://github.com/aystmjz/Stepping-Motor-Car",
+      "use": "搬运机构、陀螺仪、视觉与双环的工程参考；未在本包复现。"
+    },
+    {
+      "type": "参赛技术报告",
+      "title": "ITAndroids RoboCup 2025",
+      "url": "https://ssl.robocup.org/wp-content/uploads/2025/04/2025_TDP_ITAndroids.pdf",
+      "use": "PI 控制器、模型初值加数值优化、位置控制；PDF 第5节。"
+    },
+    {
+      "type": "参赛工程",
+      "title": "IEEE Micromouse",
+      "url": "https://github.com/adam2392/ieee_micromouse",
+      "use": "运动控制与迷宫任务结合，历史工程参考，未复现。"
+    },
+    {
+      "type": "官方开发文档",
+      "title": "Claude Code 程序化运行",
+      "url": "https://code.claude.com/docs/en/headless",
+      "use": "claude -p、结构化输出等；以使用时官方参数、认证、额度和条款为准。"
+    },
+    {
+      "type": "官方开发文档",
+      "title": "Codex 非交互模式",
+      "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+      "use": "本地工具工作流的参考；采用时重新核对当前官方接口。"
+    },
+    {
+      "type": "官方开发文档",
+      "title": "Codex MCP",
+      "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "use": "工具接口适配的参考；不是已完成 MCP 接入。"
+    }
+  ]
+}

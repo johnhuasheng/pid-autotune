@@ -1,0 +1,98 @@
+[
+  {
+    "year": 2015,
+    "filename": "2015_A_双向DC-DC变换器.pdf",
+    "focus": "电源/电流电压环：需另建专用模型",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2015/A_双向DC-DC变换器.pdf",
+    "sha256": "e576aba8e51f152dde88d74e0f3034be7f11f4b1adccd4452c2c894e2b91c8c8",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2015,
+    "filename": "2015_B_风力摆控制系统.pdf",
+    "focus": "摆动与角度控制：不属于本包已实现对象",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2015/B_风力摆控制系统.pdf",
+    "sha256": "e5c71e2337be67ab91f40f6f14ad858c5f83586bf29e1f9035226c13cb80bba0",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2015,
+    "filename": "2015_I_风板控制装置.pdf",
+    "focus": "风机与角度反馈：需气动力/执行器建模",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2015/I_风板控制装置.pdf",
+    "sha256": "dfc85d5de55ee569cd27cb5b2a145c1b77b4d27a066dae01c00200b2fb522737",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2017,
+    "filename": "2017_B_滚球控制系统.pdf",
+    "focus": "滚球、多轴与串级控制：需专用模型",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2017/B_滚球控制系统.pdf",
+    "sha256": "e901d44b5e54f4995ea7a826d463046a5065603b7830fd9b76a1e160a472a965",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2017,
+    "filename": "2017_L_自动泊车系统.pdf",
+    "focus": "定位与停车、运动目标计划",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2017/L_自动泊车系统.pdf",
+    "sha256": "345115f695ff0177ae51a2714feb5f6e786cb65c523b09f0e5e826406148483d",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2021,
+    "filename": "2021_F_智能送药小车.pdf",
+    "focus": "小车运动与多阶段任务",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2021/F_智能送药小车.pdf",
+    "sha256": "177bdab50a982ff80a93314df19394970a6ba603e4bda60bea797c114641cf5c",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2023,
+    "filename": "2023_E_运动目标控制与自动追踪系统.pdf",
+    "focus": "双轴跟踪、对准与视觉测量",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2023/E_运动目标控制与自动追踪系统.pdf",
+    "sha256": "6aa29c45410623ebb21d8c962296a86de1a57fe9389871065f873d83877c0799",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2025,
+    "filename": "2025_E题_简易自行瞄准装置.pdf",
+    "focus": "循迹与瞄准的组合任务",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2025/E题_简易自行瞄准装置.pdf",
+    "sha256": "893aee9644ce3367780ae32fc5658043382fa28ab9118c450f00ad4f71ad939c",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2025,
+    "filename": "2025_G题_电路模型探究装置.pdf",
+    "focus": "对象特性测量与建模思路",
+    "original_archive_entry": "电赛历年真题_2015-2026/01_全国赛真题/2025/G题_电路模型探究装置.pdf",
+    "sha256": "e12e1fafc1be88b06817ec3e91597a41809d92f070f9af0f933114741c3efc8a",
+    "classification": "全国赛"
+  },
+  {
+    "year": 2022,
+    "filename": "2022_A_单相交流电子负载.pdf",
+    "focus": "交流负载与功率电子：需专用模型",
+    "original_archive_entry": "电赛历年真题_2015-2026/02_赛区赛与联赛补充/2022/7月/A_单相交流电子负载.pdf",
+    "sha256": "972bdf9dffe8f247aed26a83ed6fdad5263956115c4456d03ed56f497b05feef",
+    "classification": "赛区/联赛补充"
+  },
+  {
+    "year": 2024,
+    "filename": "2024_F题_磁悬浮实验装置.pdf",
+    "focus": "磁悬浮非线性工作点与稳定控制",
+    "original_archive_entry": "电赛历年真题_2015-2026/02_赛区赛与联赛补充/2024/F题_磁悬浮实验装置.pdf",
+    "sha256": "e5d88f4f86b749dc1e1e4c5bdc0b3650891783cbfba2bb7ee727e0d6767aa991",
+    "classification": "赛区/联赛补充"
+  },
+  {
+    "year": 2026,
+    "filename": "2026_H题_车载平衡滚球运动控制系统.pdf",
+    "focus": "移动平台+滚球，多轴和多环",
+    "original_archive_entry": "电赛历年真题_2015-2026/02_赛区赛与联赛补充/2026/H题_车载平衡滚球运动控制系统.pdf",
+    "sha256": "0bfe06be548845f7fe51cd9097efad32e69b75f532214d16eec43ae4f0afd651",
+    "classification": "赛区/联赛补充"
+  }
+]

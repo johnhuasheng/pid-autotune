@@ -1,0 +1,13 @@
+{
+  "selected_pdfs": 12,
+  "pages": 38,
+  "source_files_kept_unchanged": true,
+  "warnings": [
+    {
+      "filename": "2026_H题_车载平衡滚球运动控制系统.pdf",
+      "warning": "incorrect startxref pointer(3)\nparsing for Object Streams",
+      "pages_read": 4
+    }
+  ],
+  "warning_file_last_page_rendered_with_poppler": true
+}

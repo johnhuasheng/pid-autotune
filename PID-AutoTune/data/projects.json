@@ -1,0 +1,73 @@
+[
+ {
+  "id": "default",
+  "name": "默认项目",
+  "created": "2026-10-24 00:41:42",
+  "state": {
+   "case": {
+    "id": "AUTO",
+    "name": "全自动整定（由设备辨识生成）",
+    "domain": "全自动",
+    "category": "engineering",
+    "dt": 0.04,
+    "duration_s": 2.9,
+    "step_time": 0.5,
+    "initial_y": 0,
+    "target": 41.160000000000004,
+    "output_limits": [
+     -100,
+     100
+    ],
+    "state_limits": [
+     -450,
+     450
+    ],
+    "direction": 1,
+    "minimum_hold_s": 0.48,
+    "settling_band_fraction": 0.02,
+    "settling_band_abs": 0.8232,
+    "derivative_filter_tau_s": 0.08,
+    "plant": {
+     "kind": "first_order",
+     "gain": 1.715000109987609,
+     "tau": 0.0842846880983098,
+     "delay_s": 0,
+     "offset": 0
+    },
+    "sensor": {
+     "quantization": 0
+    },
+    "measurement_noise_std": 0,
+    "controller": {
+     "mode": "PI",
+     "anti_windup": "conditional",
+     "derivative_on": "measurement"
+    },
+    "baseline_gains": [
+     0.4712636962552695,
+     5.591332267915457,
+     0
+    ],
+    "real_data": true,
+    "status": "由设备自动辨识生成",
+    "description": "全自动整定根据开环辨识生成的实验配置；对象模型只用于定初值和预检参数范围，评价全部来自设备实测。"
+   },
+   "gains": [
+    0.3183704382841418,
+    8.53907059821548,
+    0
+   ],
+   "inner": null,
+   "locks": {
+    "kp": false,
+    "ki": false,
+    "kd": false
+   },
+   "innerLocks": {
+    "kp": false,
+    "ki": false,
+    "kd": false
+   }
+  }
+ }
+]
